@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#000;color:white;line-height:1.55}
+body{max-width:752px;margin:auto;padding:0 16px}
+header,footer,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #343434}
+header a:first-child{font-weight:750}
+a{color:inherit;text-underline-offset:.25em}
+a:hover,a:focus-visible{color:#E4F53B}
+main{padding:48px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:-.055em;line-height:1.05;margin-bottom:18px}
+h2{font-size:1.22rem;letter-spacing:-.02em;margin-bottom:5px}
+p{color:#ccc;max-width:64ch}
+section{border-top:1px solid #313131;padding:19px 0}
+.intro{margin-bottom:32px}
+.intro p{font-size:1.16rem}
+.icon{width:96px;height:96px;border-radius:23%;border:1px solid #333;margin-bottom:20px}
+.home h2{color:#4C9BFF}
+.home section:nth-of-type(even) h2{color:#E4F53B}
+footer{border-top:1px solid #444;padding:22px 0 36px;justify-content:space-between;font-size:.9rem}
+footer small{color:#aaa}
+h1{overflow-wrap:anywhere}
