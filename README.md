@@ -18,7 +18,3 @@ German versions are under `/de/`. Keep these paths.
 For GitHub Pages, select Deploy from a branch, main, /(root). The custom 404 pages use a base URL so links resolve from nested missing paths. The site is served at https://tondelo.app (the `CNAME` file); the 404 base URLs and Open Graph image URLs point there. The .app domain requires HTTPS.
 
 DNS and mail are managed in Marco's florezflow repository: see `DNS.md`.
-
-## Before launch
-
-- Send a test mail to `support@tondelo.app` and check that it arrives.
