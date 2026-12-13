@@ -15,7 +15,7 @@ German versions are under `/de/`. Keep these paths.
 
 ## Keep the release content together
 
-For each change in `florezflow/tondelo`, compare both languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use only demo data for website images. Check the local links, image descriptions and mobile and desktop layouts, then update affected references in `docs/screens`.
+For each change in `florezflow/tondelo`, compare both languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use demo data. Copy the raw `iphone-plain/<language>/01-scoreboard.png` and `watch/<language>/04-quick.png` from that release to `assets/score-<language>.png` and `assets/quick-<language>.png`. Match alt text and intrinsic sizes to the captures. Check the local links, image descriptions and mobile and desktop layouts, then update affected references in `docs/screens`.
 
 ## Hosting
 
