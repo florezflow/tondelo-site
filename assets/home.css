@@ -143,9 +143,10 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 .board img { width: 100% }
 .phone { position: relative; width: 100%; aspect-ratio: 2.17; border-radius: 7% / 15%; background: #000; overflow: hidden; border: 1px solid #41444a; box-shadow: 0 20px 70px #0006 }
 .clock, .pages, .status { position: absolute; z-index: 1; pointer-events: none; white-space: nowrap; line-height: 1.25 }
-.half {
+/* Keep a touch browser’s persistent button:hover colour off the scores. */
+.board .half {
   position: relative; display: flex; flex: 1; justify-content: center; align-items: center;
-  color: var(--team); min-width: 0; overflow: hidden; line-height: 1; border-radius: 8%;
+  color: var(--team); transition: none; min-width: 0; overflow: hidden; line-height: 1;
 }
 .half:first-of-type { --team: var(--a) }
 .half:last-of-type { --team: var(--b) }
@@ -159,7 +160,7 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 .previous { opacity: .72; font-size: 4.2cqw; top: 4% }
 .half:first-of-type .previous { left: 14% }
 .half:last-of-type .previous { right: 14% }
-.points { font-size: 26cqw; letter-spacing: 0; margin-top: -10%; transition: color .25s }
+.points { font-size: 26cqw; letter-spacing: 0; margin-top: -10% }
 .points.long { font-size: 21cqw }
 .lineup { position: absolute; top: 73%; width: 75%; left: 12.5%; display: flex; align-items: center; text-align: left; font-size: 5cqw; line-height: 1.08; font-weight: 500; gap: .36em; color: color-mix(in srgb, var(--team) 25%, #c4c4c4) }
 .lineup strong { display: block; font-weight: inherit }
@@ -187,10 +188,10 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 .watch .points.ad { font-size: 30cqw }
 .watch .lineup { font-size: 6.3cqw; top: 80%; left: 12%; line-height: 1.23 }
 .watch .serve { width: 1.4em }
-.watch .half { border-radius: 17% }
+.watch { border-radius: 21% / 17%; overflow: hidden }
 .watch[data-status="end"] .clock { color: white; mix-blend-mode: difference }
 @media (hover: hover) {
-  button.half:hover { background: color-mix(in srgb, var(--team) 8%, transparent); color: var(--team) }
+  button.half:hover { background: color-mix(in srgb, var(--team) 8%, transparent) }
 }
 
 /* Motion is decorative. Scoring is immediate. */

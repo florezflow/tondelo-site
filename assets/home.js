@@ -65,11 +65,11 @@
         el.setAttribute('aria-label', winner === null ? action + pairs[i] + ', ' + display[i] : action);
       }
       el.getAnimations().forEach(animation => animation.cancel());
+      points.getAnimations().forEach(animation => animation.cancel());
       if (winner === null && !motion.matches && highlight !== undefined) {
-        if (changed) points.animate([{ transform: 'translateY(10%) scale(.85)', opacity: .3 },
-          { transform: 'translateY(-2%) scale(1.06)', offset: .63 }, { transform: 'none' }], { duration: 320 });
-        if (i === highlight) el.animate([{ backgroundColor: 'color-mix(in srgb, var(--team) 22%, transparent)' },
-          { backgroundColor: 'transparent' }], { duration: 440 });
+        if (changed) points.animate([{ transform: 'scale(.96)' }, { transform: 'none' }], { duration: 140 });
+        if (i === highlight) el.animate([{ backgroundColor: 'color-mix(in srgb, var(--team) 12%, transparent)' },
+          { backgroundColor: 'transparent' }], { duration: 160 });
       }
     });
   }
@@ -104,33 +104,37 @@
     update(removed);
   }
 
+  function award(team) {
+    if (score.winner !== null) return reset();
+    rallies.push(team);
+    update(team);
+  }
+
   for (const board of boards) {
     build(board, true);
-    // A swipe can finish on the other half. Capture on the original button
-    // so a stationary tap and the browser's keyboard click still work.
-    let start;
-    let swiped = false;
-    board.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      swiped = false;
-      start = event;
-      event.target.closest('.half')?.setPointerCapture(event.pointerId);
-    });
-    board.addEventListener('pointercancel', () => { start = null; });
-    board.addEventListener('pointerup', event => {
-      if (!start || start.pointerId !== event.pointerId) return;
-      const dx = event.clientX - start.clientX;
-      const dy = event.clientY - start.clientY;
-      start = null;
-      swiped = Math.hypot(dx, dy) >= 26;
-      if (swiped && Math.abs(dx) > Math.abs(dy)) undo(dx > 0 ? 1 : 0);
-    });
-    board.querySelectorAll('button').forEach((btn, team) => {
-      btn.addEventListener('click', event => {
-        if (event.detail && swiped) return;
-        if (score.winner !== null) return reset();
-        rallies.push(team);
-        update(team);
+    let press;
+    board.addEventListener('pointercancel', () => { press = null; });
+    board.querySelectorAll('button').forEach((button, team) => {
+      button.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) {
+          press = null;
+          return;
+        }
+        press = event;
+        button.setPointerCapture(event.pointerId);
+      });
+      // Resolve each press once, even if a small drift suppresses the browser's click.
+      button.addEventListener('pointerup', event => {
+        if (!press || press.pointerId !== event.pointerId) return;
+        const dx = event.clientX - press.clientX;
+        const dy = event.clientY - press.clientY;
+        press = null;
+        if (Math.hypot(dx, dy) <= 18) award(team);
+        else if (Math.abs(dx) >= 30 && Math.abs(dx) > 1.5 * Math.abs(dy)) undo(dx > 0 ? 1 : 0);
+      });
+      // Keyboard and assistive activation have no preceding pointer gesture.
+      button.addEventListener('click', event => {
+        if (event.detail === 0) award(team);
       });
     });
   }
