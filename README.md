@@ -6,6 +6,8 @@ Open `index.html` or `de/index.html` locally. The site has no build step, extern
 
 Run `node --test` to check the scoring rules. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
 
+With Playwright and its WebKit and Chromium browsers installed, run `node tests/touch.cjs` to check taps, swipes, keyboard scoring and team colours. Touch browsers can keep a button hovered after a tap. Check the colours at advantage and again after the game.
+
 In both languages, tap each team, swipe towards a team to undo its last point, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
 
 ## What the App Store and the app rely on
