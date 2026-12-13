@@ -13,44 +13,165 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/home.css">
+<script defer src="../assets/score.js"></script>
+<script defer src="../assets/home.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="36" height="36">Tondelo Padel</a>
-  <nav><a href="support.html">Hilfe</a><a href="../index.html" lang="en">English</a></nav>
-</header>
-<main class="home">
-  <div class="intro">
-    <h1>Am Handgelenk zählen.<br><span>Vom Platz aus mitlesen.</span></h1>
-    <p>Tippe auf der Apple Watch auf das Team, das den Ballwechsel gewonnen hat. Auf dem iPhone am Spielfeldrand sehen alle den Spielstand. Du kannst auch das ganze Match auf dem iPhone zählen.</p>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="wrap">
+  <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="44" height="44">Tondelo Padel</a>
+  <nav aria-label="Hauptnavigation"><a href="#scoreboard">Spielstand</a>
+      <a href="#features">Funktionen</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Hilfe</a></nav>
+  <div class="tools">
+    <div class="languages"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><a href="../index.html" lang="en" aria-label="English">EN</a><i></i><a href="../de/index.html" lang="de" aria-label="Deutsch" aria-current="page">DE</a></div>
+    <details class="menu">
+      <summary aria-label="Menü"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary>
+      <nav aria-label="Mobile Navigation"><a href="#scoreboard">Spielstand</a>
+      <a href="#features">Funktionen</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Hilfe</a></nav>
+    </details>
   </div>
-  <img class="board" src="../assets/score-de.png" alt="Sam und Alex führen im zweiten Satz 4 zu 3. Im aktuellen Spiel steht es 30 zu 0. Ines schlägt als Nächste auf." width="2868" height="1320">
-  <section class="quick">
-    <div>
-      <h2>Bereit fürs Match?</h2>
-      <p>Starte auf einem der beiden Geräte ein Schnellspiel und zähle nach Teamfarbe. Für ein reguläres Match wählst du auf dem iPhone vier Spieler. Die Platzskizze zeigt, wohin du aufschlägst. Mit einem Wisch nimmst du einen Punkt zurück.</p>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="label">iPhone &amp; Apple Watch</p>
+        <h1>Punkte zählen.<br><em>Im Spiel bleiben.</em></h1>
+        <p class="lead">Tippe auf deiner Apple Watch aufs Siegerteam. Am Spielfeldrand sehen alle den Spielstand live auf deinem iPhone.</p>
+        <div class="actions">
+          <a class="button" href="#scoreboard">Spielstand testen<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+          <button type="button" class="tour-launch js" aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8.4v7.2l5.9-3.6z" stroke-width="1.4" fill="currentColor"/></svg>Demo ansehen</button>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="photo">
+          <img class="court" src="../assets/courtside.webp" width="1254" height="1254" alt="" fetchpriority="high">
+          <div class="watch board">
+            <img src="../assets/watch-de.png" width="422" height="514" alt="Tondelo auf der Apple Watch. Sam und Alex führen 4 zu 3 im zweiten Satz und 30 zu 0 im Spiel.">
+          </div>
+        </div>
+        <div class="hint js">
+          Hier tippen
+          <svg width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 48Q46 52 62 6m-17 8Q54 10 62 5q1 8 3 18"/></svg>
+        </div>
+        <div class="mini js" hidden>
+          <button type="button" data-undo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Zurück</button>
+          <button type="button" data-reset aria-label="Neustart"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg></button>
+        </div>
+      </div>
     </div>
-    <img src="../assets/quick-de.png" alt="Schnellspiel auf der Apple Watch mit Star Point und vollem dritten Satz." width="422" height="514" loading="lazy">
   </section>
-  <section>
-    <h2>Americano und Mexicano</h2>
-    <p>Die Turnierleitung gibt die Paarungen vor. Du hältst deine eigenen Runden fest. Richte das Turnier auf dem iPhone ein und tippe auf der Apple Watch auf «Nächste Runde». Wenn Tondelo auf deinem verbundenen iPhone geöffnet ist, erscheint dort automatisch der Spielstand. Im Verlauf kannst du Namen ergänzen und deine Bilanz nach Runden und Spielen ansehen.</p>
+  <div class="benefits"><ul class="wrap">
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M2 8q1.2-1 2.5-1.6M8.3 4.9q7.4-1.8 13.7 3.1M5.3 11.5Q7 10 9 9.6m3.9-.4q3.1.2 5.8 2.3m-10 3.4q2.5-2 5.1-1"/><circle cx="12" cy="18.7" r=".7" fill="currentColor"/></svg>Offline spielbar</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.1 11.8C-.8 4.4 7.6.5 12 6c4.6-5.5 12.5-1.2 9 5.7-1.7 3.3-6.4 7.1-9 9.1-1.2-.9-3.4-2.6-5.4-4.6"/><path d="M2 12h5.5l2-3.5 3 7 2-3.5h3"/></svg>Apple Health</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5v6c0 5.2 4.9 9.6 8.2 11 3.3-1.4 8.2-5.8 8.2-11V5zM8.5 12l2.4 2.4 4.8-5.1"/></svg>Kein Tracking</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 9h20M6 15h4"/></svg>Kein Abo</li>
+  </ul></div>
+  <section class="demo wrap reveal" id="scoreboard">
+    <div>
+      <p class="label">Spielstand</p>
+      <h2>Spiel den Satz zu Ende.</h2>
+      <p class="js">Tippe auf das Team, das den Ballwechsel gewonnen hat. Wische zu einem Team, um seinen letzten Punkt zurückzunehmen. Die Platzskizze zeigt, wohin du aufschlägst.</p>
+      <noscript><p>Tippe in der App auf eine Hälfte, um einen Punkt zu zählen. Wische zu einem Team, um seinen letzten Punkt zurückzunehmen. Aktiviere JavaScript, um es hier zu testen.</p></noscript>
+      <div class="settings js">
+        <label for="rule">Einstandsregel</label>
+        <select id="rule" aria-describedby="explanation">
+          <option value="star">Star Point</option>
+          <option value="golden">Golden Point</option>
+          <option value="advantage">Vorteil</option>
+        </select>
+        <div id="explanation" aria-live="polite">
+          <p data-rule="star">Bis zu zweimal Vorteil. Beim dritten Einstand entscheidet der nächste Punkt.</p>
+        <p data-rule="golden" hidden>Bei 40 : 40 gewinnt das Team mit dem nächsten Punkt das Spiel.</p>
+        <p data-rule="advantage" hidden>Ab Einstand braucht ihr zwei Punkte in Folge, um das Spiel zu gewinnen.</p>
+          <small>Ein Regelwechsel startet die Demo neu.</small>
+        </div>
+        <div class="palette" role="group" aria-label="Teamfarben">
+          <button type="button" data-pair="0" title="Platz &amp; Ball" aria-label="Platz &amp; Ball" aria-pressed="true"><span></span></button>
+          <button type="button" data-pair="1" title="Signal" aria-label="Signal" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="2" title="Sonnenuntergang" aria-label="Sonnenuntergang" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="3" title="Beere" aria-label="Beere" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="4" title="Neon" aria-label="Neon" aria-pressed="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="play">
+      <div class="phone board">
+        <img src="../assets/score-de.png" width="2868" height="1320" loading="lazy" alt="Sam und Alex führen im zweiten Satz 4 zu 3. Im aktuellen Spiel steht es 30 zu 0. Ines schlägt als Nächste auf.">
+      </div>
+      <div class="controls js">
+        <button type="button" data-undo><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Punkt zurück</button>
+        <button type="button" data-reset><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg>Neustart</button>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Eigene Regeln für jeden Modus</h2>
-    <p>Speichere für jeden der vier Modi das Format und die Einstandsregel. Voreingestellt sind Star Point und Best of 3 für reguläre Matches und Schnellspiele, Golden Point und ein Satz für Turniere. Du kannst auch mit Vorteil spielen oder den dritten Satz durch einen Super-Tie-break bis 10 ersetzen.</p>
+  <p class="sr-only" role="status" id="announcement"></p>
+  <section class="features wrap reveal" id="features">
+    <div>
+      <p class="label">Funktionen</p>
+      <h2>Auf und neben dem Platz.</h2>
+      <details name="feature" open>
+        <summary>Ein Match starten</summary>
+        <p>Beim Schnellspiel zählst du auf beiden Geräten nach Teamfarbe. Für ein reguläres Match wählst du auf dem iPhone vier Spieler. Legt den ersten Aufschlag gleich oder erst auf dem Platz fest.</p>
+        <div class="capture"><img class="small" src="../assets/quick-de.png" width="422" height="514" loading="lazy" alt="Schnellspiel auf der Apple Watch mit Star Point und ganzem dritten Satz."></div>
+      </details>
+      <details name="feature">
+        <summary>Americano &amp; Mexicano</summary>
+        <p>Die Turnierleitung gibt die Paarungen vor. Du hältst deine eigenen Runden fest. Richte das Turnier auf dem iPhone ein und tippe auf der Apple Watch auf «Nächste Runde». Im Verlauf kannst du Namen ergänzen.</p>
+        <div class="capture"><img class="tall" src="../assets/tournament-de.png" width="1320" height="2868" loading="lazy" alt="Ein Mexicano auf dem iPhone mit zwei Siegen, einem Unentschieden und einer Niederlage in vier Runden."></div>
+      </details>
+      <details name="feature">
+        <summary>Training aufzeichnen</summary>
+        <p>Mit deiner Erlaubnis speichert die Apple Watch ein Tennis-Training in Apple Health. Schau zwischen den Spielen auf deinen Puls. Im Verlauf siehst du Durchschnittspuls, Spitzenpuls und Aktivkalorien, sofern verfügbar.</p>
+        <div class="capture"><img class="small" src="../assets/sets-de.png" width="422" height="514" loading="lazy" alt="Apple Watch mit Satzstand, Puls, Aktivkalorien und Spieldauer."></div>
+      </details>
+      <details name="feature">
+        <summary>Deine Bilanz</summary>
+        <p>Für Matches, die mit deinem Namen verknüpft sind, zeigt der Verlauf deine Siegquote und die letzten fünf Resultate. Im Spielerprofil siehst du, wie oft ihr miteinander und gegeneinander gewinnt.</p>
+        <div class="capture"><img class="tall" src="../assets/history-de.png" width="1320" height="2868" loading="lazy" alt="Verlauf auf dem iPhone mit zwei Siegen aus drei Matches und den Satzergebnissen."></div>
+      </details>
+    </div>
+    <div class="capture fallback" aria-hidden="true"><img class="small" src="../assets/watch-de.png" width="422" height="514" loading="lazy" alt=""></div>
   </section>
-  <section>
-    <h2>Wie oft gewinnt ihr zusammen?</h2>
-    <p>Im Spielerprofil siehst du, wie ihr miteinander und gegeneinander abschneidet. Für Matches mit deinem Namen zeigt der Verlauf deine Siegquote und die letzten fünf Resultate. Öffne ein Match, um die Satzergebnisse zu sehen. Erlaubst du den Zugriff auf Apple Health, siehst du auch Pulswerte und Aktivkalorien aus dem Training auf der Apple Watch.</p>
+  <section class="faq wrap reveal" id="faq">
+    <div>
+      <p class="label">FAQ</p>
+      <h2>Noch Fragen?</h2>
+      <a class="more" href="support.html">Zur Hilfe<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div>
+      <details><summary>Brauche ich eine Apple Watch?</summary><p>Du kannst das ganze Match auf dem iPhone zählen. Mit der Apple Watch kannst du dein iPhone für alle sichtbar am Spielfeldrand aufstellen. Lass Tondelo auf dem verbundenen iPhone offen, damit alle den Spielstand live sehen.</p></details>
+      <details><summary>Kann ich offline zählen?</summary><p>Ja. Du kannst ein Schnellspiel auf der Apple Watch starten, auch wenn dein iPhone ausser Reichweite ist. Bei einem bereits synchronisierten Turnier kannst du auch neue Runden starten. Die Geräte gleichen die Resultate ab, sobald sie wieder verbunden sind.</p></details>
+      <details><summary>Welche Regeln kann ich wählen?</summary><p>Unter «Einstellungen» → «Matchregeln» speicherst du Format und Einstandsregel pro Modus. Reguläre Matches und Schnellspiele starten mit Star Point und Best of 3, Turniere mit Golden Point und einem Satz. Du kannst auch mit Vorteil spielen oder den dritten Satz durch einen Super-Tie-break bis 10 ersetzen.</p></details>
+      <details><summary>Wie korrigiere ich einen Punkt?</summary><p>Wische zum Team, dessen letzten Punkt du zurücknehmen möchtest. Nach links fürs linke Team, nach rechts fürs rechte. Die Punkte des anderen Teams bleiben stehen.</p></details>
+      <details><summary>Brauche ich ein Abo?</summary><p>Du bezahlst einmal. Tondelo funktioniert ohne Konto, Werbung oder Tracking. Dein Matchverlauf bleibt auf deinem iPhone. <a href="privacy.html">Mehr zum Datenschutz</a>.</p></details>
+    </div>
   </section>
-  <section>
-    <h2>Offline spielen</h2>
-    <p>Dein Matchverlauf bleibt auf deinem iPhone. Kein Konto, keine Werbung, kein Tracking. Einmal kaufen, ohne Abo.</p>
-    <p><a href="support.html">So zählst du die Punkte</a> · <a href="privacy.html">So geht Tondelo mit deinen Daten um</a></p>
-  </section>
-  <!-- Future App Store badge -->
 </main>
-<footer><nav><a href="privacy.html">Datenschutz</a><a href="support.html">Hilfe</a><a href="../index.html" lang="en">English</a></nav><small>© 2026 Marco Florez · Made in Switzerland</small></footer>
+<dialog aria-labelledby="tour-title">
+  <div class="tour-head"><p class="label">Punkte zählen</p><button type="button" class="close" aria-label="Schliessen"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div class="tour-screen phone board"></div>
+  <div aria-live="polite">
+    <h2 id="tour-title"></h2>
+    <p id="caption"></p>
+  </div>
+  <div class="tour-controls">
+    <button type="button" class="pause"></button>
+    <button type="button" class="next"></button>
+    <a href="#scoreboard" class="button" hidden>Spielstand testen<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+</dialog>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="44" height="44">Tondelo Padel</a>
+    <nav><a href="privacy.html">Datenschutz</a><a href="support.html">Hilfe</a><a href="../index.html" lang="en">English</a></nav>
+    <small>© 2026 Marco Florez · Made in Switzerland</small>
+  </div>
+</footer>
 </body>
 </html>

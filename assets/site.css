@@ -1,41 +1,95 @@
-*{box-sizing:border-box}
-:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#000;color:white;line-height:1.55}
-body{max-width:752px;margin:auto;padding:0 16px}
-header,footer,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #343434}
-header>a:first-child{font-weight:750}
-a{color:inherit;text-underline-offset:.25em}
-a:hover,a:focus-visible{color:#E4F53B}
-main{padding:48px 0}
-h1,h2,p{margin:0}
-h1{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:-.055em;line-height:1.05;margin-bottom:18px}
-h2{font-size:1.22rem;letter-spacing:-.02em;margin-bottom:5px}
-p{color:#ccc;max-width:64ch}
-section{border-top:1px solid #313131;padding:19px 0}
-.intro{margin-bottom:32px}
-.intro p{font-size:1.16rem}
-.home h2{color:#4C9BFF}
-.home section:nth-of-type(even) h2{color:#E4F53B}
-footer{border-top:1px solid #444;padding:22px 0 36px;justify-content:space-between;font-size:.9rem}
-footer small{color:#aaa}
-h1{overflow-wrap:anywhere}
-.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none}
-.brand img{border-radius:23%;border:1px solid #333}
-.home h1{font-size:clamp(1.75rem,8.2vw,4rem);color:#4C9BFF;text-wrap:balance}
-.home h1 span{color:#E4F53B}
-.home .intro p{max-width:60ch}
-.home img{display:block;max-width:100%;height:auto}
-.board{width:100%;margin:0 auto 36px;border-radius:7% / 15%;outline:1px solid #333}
-.quick{display:grid;grid-template-columns:1fr min(29%,150px);align-items:center;gap:clamp(1rem,4vw,3rem)}
-.quick img{border-radius:16%;outline:1px solid #333}
-.home section{padding:28px 0}
-.home h2{font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.2;margin-bottom:10px}
-.home p+p{margin-top:1rem}
-@media(max-width:460px){
-  header,header nav{gap:.75rem}
-  header{font-size:.94rem}
-  .home{padding:36px 0 16px}
-  .home .intro p{font-size:1.05rem}
-  .quick{grid-template-columns:auto}
-  .quick img{width:146px;margin:auto}
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --bg: #07080a;
+  --ink: #f9fafc;
+  --muted: #b5b9c2;
+  --line: #292b30;
+  --accent: #e4f53b;
+  --gutter: clamp(24px, 6.65vw, 112px);
+  background: var(--bg);
+  color: var(--ink);
+  font: 100%/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body, h1, h2, p, ul { margin: 0 }
+h1, h2 { line-height: 1.05; letter-spacing: -.035em; text-wrap: balance }
+p { color: var(--muted) }
+a { color: inherit; text-underline-offset: .24em }
+button, select { font: inherit; color: inherit; background: none; border: none; padding: 0 }
+button, summary, select { cursor: pointer }
+button, a, summary { -webkit-tap-highlight-color: transparent }
+a, button, summary { transition: color .2s, background-color .2s, transform .2s }
+a:hover, button:hover, summary:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid #65abff; outline-offset: 4px }
+[hidden] { display: none !important }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+img { display: block; max-width: 100%; height: auto }
+svg { flex-shrink: 0 }
+.wrap { width: min(100% - 2 * var(--gutter), 1230px); margin-inline: auto }
+.skip { position: fixed; z-index: 10; left: 1em; top: -10em; background: #000; padding: .8em }
+.skip:focus { top: 1em }
+header, footer .wrap, nav, .brand, .tools, .languages, .menu summary, .languages a {
+  display: flex;
+  align-items: center;
+}
+header, footer .wrap { justify-content: space-between }
+header { height: 88px; font-weight: 500; position: relative; z-index: 5 }
+header a, footer a { text-decoration: none }
+.brand { font-size: 1.36rem; font-weight: 750; letter-spacing: -.025em; gap: 12px; white-space: nowrap }
+.brand img { border-radius: 24%; border: 1px solid #34363a }
+nav { gap: clamp(24px, 3vw, 50px); color: #d9dbe0; font-size: .97rem }
+nav a, .languages a { padding-block: 12px }
+.languages { font-size: .83rem; font-weight: 650; color: var(--muted) }
+.languages svg { margin-right: 3px; color: var(--ink) }
+.languages a { justify-content: center; min-width: 44px; min-height: 44px }
+.languages a:last-child { margin-right: -12px }
+.languages i { width: 1px; height: 13px; background: #43454c }
+.languages [aria-current] { color: var(--accent) }
+.menu { display: none }
+footer { border-top: 1px solid var(--line) }
+footer .wrap { padding-block: 40px; gap: 16px; flex-wrap: wrap }
+footer .brand { font-size: 1.1rem }
+footer .brand img { width: 36px }
+footer nav { font-size: .9rem }
+footer small { color: var(--muted) }
+.page { width: min(100% - 2 * var(--gutter), 730px); margin: 6vw auto 10vw; min-height: 56vh }
+.page .intro { padding-bottom: 40px }
+.page h1 { font-size: clamp(2.35rem, 6vw, 4.25rem); margin-bottom: .35em; hyphens: auto; overflow-wrap: anywhere }
+.page:lang(de) h1 { font-size: clamp(1.6rem, 6vw, 4rem) }
+.page h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: 10px; letter-spacing: -.025em }
+.page section { padding-block: 25px; border-top: 1px solid var(--line) }
+.page p { font-size: 1.08rem; line-height: 1.65; overflow-wrap: anywhere }
+.page a { color: var(--accent) }
+@media (max-width: 840px) {
+  header { height: 72px }
+  header > nav { display: none }
+  .menu { display: block; margin: 0 -10px 0 14px }
+  .menu summary { height: 44px; width: 44px; justify-content: center }
+  .menu nav {
+    position: absolute; top: 95%; inset-inline: 0; box-shadow: 0 18px 48px #0009;
+    display: grid; gap: 0; padding: 8px 22px; border: 1px solid var(--line);
+    border-radius: 16px; background: #15171b;
+  }
+  .menu a + a { border-top: 1px solid var(--line) }
+  .brand { font-size: 1.16rem; gap: 9px }
+  .brand img { width: 37px }
+  footer .wrap { padding-block: 28px }
+}
+@media (max-width: 600px) {
+  :root { --gutter: 5.5vw }
+  .languages svg { display: none }
+  .brand { font-size: 1.1rem }
+  footer .wrap { flex-direction: column; gap: 10px }
+  footer nav { gap: 18px }
+  .page { margin-block: 40px 64px }
+}
+@media (max-width: 365px) {
+  .brand { font-size: 1rem; gap: 6px }
+  .brand img { width: 32px }
+  .menu { margin-left: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { animation: none !important; transition: none !important }
 }

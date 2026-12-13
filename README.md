@@ -1,6 +1,12 @@
 # Tondelo Padel
 
-Static English and Swiss German information, privacy and support pages for the Apple Watch and iPhone app. No build step. Open index.html locally.
+Open `index.html` or `de/index.html` locally. The site has no build step, external scripts, tracking or browser storage. Without JavaScript, visitors see the app captures and can read the features, FAQ, support and privacy pages.
+
+## Test the demo
+
+Run `node --test` to check the scoring rules. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
+
+In both languages, tap each team, swipe towards a team to undo its last point, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
 
 ## What the App Store and the app rely on
 
@@ -15,7 +21,18 @@ German versions are under `/de/`. Keep these paths.
 
 ## Keep the release content together
 
-For each change in `florezflow/tondelo`, compare both languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use demo data. Copy the raw `iphone-plain/<language>/01-scoreboard.png` and `watch/<language>/04-quick.png` from that release to `assets/score-<language>.png` and `assets/quick-<language>.png`. Match alt text and intrinsic sizes to the captures. Check the local links, image descriptions and mobile and desktop layouts, then update affected references in `docs/screens`.
+For each change in `florezflow/tondelo`, compare both languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use demo data. Copy these raw PNGs for both `en` and `de`. Match alt text and intrinsic sizes to each capture.
+
+| Release screenshot | Website asset |
+|---|---|
+| `iphone-plain/<language>/01-scoreboard.png` | `assets/score-<language>.png` |
+| `iphone-plain/<language>/02-tournament.png` | `assets/tournament-<language>.png` |
+| `iphone-plain/<language>/04-history.png` | `assets/history-<language>.png` |
+| `watch/<language>/01-scoreboard.png` | `assets/watch-<language>.png` |
+| `watch/<language>/04-quick.png` | `assets/quick-<language>.png` |
+| `watch/<language>/06-sets.png` | `assets/sets-<language>.png` |
+
+The generated courtside photo has a blank screen. Position the live board and its fallback image together using `.watch` in `assets/home.css`. Check local links, mobile and desktop layouts, then refresh affected full-page references in `docs/screens` at 390 and 1280 pixels wide with reduced motion enabled.
 
 ## Hosting
 
