@@ -3,7 +3,7 @@
 body{max-width:752px;margin:auto;padding:0 16px}
 header,footer,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #343434}
-header a:first-child{font-weight:750}
+header>a:first-child{font-weight:750}
 a{color:inherit;text-underline-offset:.25em}
 a:hover,a:focus-visible{color:#E4F53B}
 main{padding:48px 0}
@@ -14,9 +14,28 @@ p{color:#ccc;max-width:64ch}
 section{border-top:1px solid #313131;padding:19px 0}
 .intro{margin-bottom:32px}
 .intro p{font-size:1.16rem}
-.icon{width:96px;height:96px;border-radius:23%;border:1px solid #333;margin-bottom:20px}
 .home h2{color:#4C9BFF}
 .home section:nth-of-type(even) h2{color:#E4F53B}
 footer{border-top:1px solid #444;padding:22px 0 36px;justify-content:space-between;font-size:.9rem}
 footer small{color:#aaa}
 h1{overflow-wrap:anywhere}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand img{border-radius:23%;border:1px solid #333}
+.home h1{font-size:clamp(1.75rem,8.2vw,4rem);color:#4C9BFF;text-wrap:balance}
+.home h1 span{color:#E4F53B}
+.home .intro p{max-width:60ch}
+.home img{display:block;max-width:100%;height:auto}
+.board{width:100%;margin:0 auto 36px;border-radius:7% / 15%;outline:1px solid #333}
+.quick{display:grid;grid-template-columns:1fr min(29%,150px);align-items:center;gap:clamp(1rem,4vw,3rem)}
+.quick img{border-radius:16%;outline:1px solid #333}
+.home section{padding:28px 0}
+.home h2{font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.2;margin-bottom:10px}
+.home p+p{margin-top:1rem}
+@media(max-width:460px){
+  header,header nav{gap:.75rem}
+  header{font-size:.94rem}
+  .home{padding:36px 0 16px}
+  .home .intro p{font-size:1.05rem}
+  .quick{grid-template-columns:auto}
+  .quick img{width:146px;margin:auto}
+}
