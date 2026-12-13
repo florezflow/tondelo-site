@@ -13,44 +13,165 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/score.js"></script>
+<script defer src="assets/home.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Tondelo Padel</a>
-  <nav><a href="support.html">Support</a><a href="de/index.html" lang="de">Deutsch</a></nav>
-</header>
-<main class="home">
-  <div class="intro">
-    <h1>Score on your wrist.<br><span>See it from the court.</span></h1>
-    <p>On Apple Watch, tap the team that won the rally. Everyone can see the score on your iPhone at courtside. You can also play the whole match on iPhone alone.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="44" height="44">Tondelo Padel</a>
+  <nav aria-label="Main navigation"><a href="#scoreboard">Scoreboard</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a></nav>
+  <div class="tools">
+    <div class="languages"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><a href="index.html" lang="en" aria-label="English" aria-current="page">EN</a><i></i><a href="de/index.html" lang="de" aria-label="Deutsch">DE</a></div>
+    <details class="menu">
+      <summary aria-label="Menu"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary>
+      <nav aria-label="Mobile navigation"><a href="#scoreboard">Scoreboard</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a></nav>
+    </details>
   </div>
-  <img class="board" src="assets/score-en.png" alt="The iPhone scoreboard shows Sam and Alex leading 4–3 in the second set, 30–0 in the game. Ines serves next." width="2868" height="1320">
-  <section class="quick">
-    <div>
-      <h2>Ready to play?</h2>
-      <p>Start a Quick match on either device and score by team colour. For a Regular match, pick four players on iPhone. The court diagram shows where to serve. Swipe across the score to undo a point.</p>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="label">iPhone &amp; Apple Watch</p>
+        <h1>Keep score.<br><em>Stay in play.</em></h1>
+        <p class="lead">Tap the winning team on your Apple Watch. Everyone can follow the score live on your iPhone at courtside.</p>
+        <div class="actions">
+          <a class="button" href="#scoreboard">Try the scoreboard<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+          <button type="button" class="tour-launch js" aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8.4v7.2l5.9-3.6z" stroke-width="1.4" fill="currentColor"/></svg>Watch demo</button>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="photo">
+          <img class="court" src="assets/courtside.webp" width="1254" height="1254" alt="" fetchpriority="high">
+          <div class="watch board">
+            <img src="assets/watch-en.png" width="422" height="514" alt="Tondelo on Apple Watch. Sam and Alex lead 4–3 in the second set and 30–0 in the game.">
+          </div>
+        </div>
+        <div class="hint js">
+          Tap to score
+          <svg width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 48Q46 52 62 6m-17 8Q54 10 62 5q1 8 3 18"/></svg>
+        </div>
+        <div class="mini js" hidden>
+          <button type="button" data-undo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Undo</button>
+          <button type="button" data-reset aria-label="Reset"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg></button>
+        </div>
+      </div>
     </div>
-    <img src="assets/quick-en.png" alt="Quick match on Apple Watch with Star point and a full third set selected." width="422" height="514" loading="lazy">
   </section>
-  <section>
-    <h2>Americano and Mexicano</h2>
-    <p>Follow the organiser’s pairings and track your own rounds. Set up the tournament on iPhone, then tap “Next round” on Apple Watch. Keep Tondelo open on your connected iPhone to see the scoreboard appear automatically. Add names later in History and see your wins, draws, losses and game totals.</p>
+  <div class="benefits"><ul class="wrap">
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M2 8q1.2-1 2.5-1.6M8.3 4.9q7.4-1.8 13.7 3.1M5.3 11.5Q7 10 9 9.6m3.9-.4q3.1.2 5.8 2.3m-10 3.4q2.5-2 5.1-1"/><circle cx="12" cy="18.7" r=".7" fill="currentColor"/></svg>Works offline</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.1 11.8C-.8 4.4 7.6.5 12 6c4.6-5.5 12.5-1.2 9 5.7-1.7 3.3-6.4 7.1-9 9.1-1.2-.9-3.4-2.6-5.4-4.6"/><path d="M2 12h5.5l2-3.5 3 7 2-3.5h3"/></svg>Apple Health</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.8 5v6c0 5.2 4.9 9.6 8.2 11 3.3-1.4 8.2-5.8 8.2-11V5zM8.5 12l2.4 2.4 4.8-5.1"/></svg>No tracking</li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 9h20M6 15h4"/></svg>No subscription</li>
+  </ul></div>
+  <section class="demo wrap reveal" id="scoreboard">
+    <div>
+      <p class="label">Scoreboard</p>
+      <h2>Play out the set.</h2>
+      <p class="js">Tap the pair that won the rally. Swipe towards either pair to take back their last point. The little court shows where to serve.</p>
+      <noscript><p>Tap either half in the app to score. Swipe towards a team to take back its last point. Enable JavaScript to try it here.</p></noscript>
+      <div class="settings js">
+        <label for="rule">Deuce rule</label>
+        <select id="rule" aria-describedby="explanation">
+          <option value="star">Star point</option>
+          <option value="golden">Golden point</option>
+          <option value="advantage">Advantage</option>
+        </select>
+        <div id="explanation" aria-live="polite">
+          <p data-rule="star">Play advantage twice. At the third deuce, the next point wins.</p>
+        <p data-rule="golden" hidden>At 40–40, the next point wins the game.</p>
+        <p data-rule="advantage" hidden>From deuce, win two points in a row to take the game.</p>
+          <small>Changing the rule restarts the demo.</small>
+        </div>
+        <div class="palette" role="group" aria-label="Team colours">
+          <button type="button" data-pair="0" title="Court &amp; ball" aria-label="Court &amp; ball" aria-pressed="true"><span></span></button>
+          <button type="button" data-pair="1" title="Signal" aria-label="Signal" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="2" title="Sunset" aria-label="Sunset" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="3" title="Berry" aria-label="Berry" aria-pressed="false"><span></span></button>
+          <button type="button" data-pair="4" title="Neon" aria-label="Neon" aria-pressed="false"><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="play">
+      <div class="phone board">
+        <img src="assets/score-en.png" width="2868" height="1320" loading="lazy" alt="The iPhone scoreboard shows Sam and Alex leading 4–3 in the second set, 30–0 in the game. Ines serves next.">
+      </div>
+      <div class="controls js">
+        <button type="button" data-undo><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Undo point</button>
+        <button type="button" data-reset><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg>Reset</button>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Your rules for each mode</h2>
-    <p>Save a format and deuce rule for each of the four modes. Regular and Quick matches start with Star point and best of three. Tournaments start with Golden point and one set. Choose Advantage or a super tie-break to 10 if that’s how you play.</p>
+  <p class="sr-only" role="status" id="announcement"></p>
+  <section class="features wrap reveal" id="features">
+    <div>
+      <p class="label">Features</p>
+      <h2>On and off court.</h2>
+      <details name="feature" open>
+        <summary>Start a match</summary>
+        <p>Choose Quick match on either device to play by team colour. For a Regular match, choose four players on iPhone. Set the first server now or decide on court.</p>
+        <div class="capture"><img class="small" src="assets/quick-en.png" width="422" height="514" loading="lazy" alt="Quick match on Apple Watch with Star point and a full third set selected."></div>
+      </details>
+      <details name="feature">
+        <summary>Americano &amp; Mexicano</summary>
+        <p>Follow the organiser’s pairings and track your own rounds. Set up the tournament on iPhone, then tap “Next round” on Apple Watch. You can add names later in History.</p>
+        <div class="capture"><img class="tall" src="assets/tournament-en.png" width="1320" height="2868" loading="lazy" alt="A Mexicano on iPhone with two wins, one draw and one loss in four rounds."></div>
+      </details>
+      <details name="feature">
+        <summary>Track your workout</summary>
+        <p>With your permission, Apple Watch saves a Tennis workout in Apple Health. Check your pulse between games and see your average and peak heart rate and active calories in History when available.</p>
+        <div class="capture"><img class="small" src="assets/sets-en.png" width="422" height="514" loading="lazy" alt="Apple Watch showing the sets, heart rate, active calories and elapsed time."></div>
+      </details>
+      <details name="feature">
+        <summary>See your form</summary>
+        <p>History shows your win rate and last five results for matches linked to you. Open a player’s profile to see how often you win together and against each other.</p>
+        <div class="capture"><img class="tall" src="assets/history-en.png" width="1320" height="2868" loading="lazy" alt="History on iPhone showing two wins in three matches and the set scores."></div>
+      </details>
+    </div>
+    <div class="capture fallback" aria-hidden="true"><img class="small" src="assets/watch-en.png" width="422" height="514" loading="lazy" alt=""></div>
   </section>
-  <section>
-    <h2>How often do you win together?</h2>
-    <p>Open a player’s profile to compare your results as partners and opponents. History shows your win rate and last five results for matches linked to your name. Open a match to see the sets. If you allow Apple Health access, you’ll also see heart rate and active calories from your Apple Watch workout.</p>
+  <section class="faq wrap reveal" id="faq">
+    <div>
+      <p class="label">FAQ</p>
+      <h2>Questions?</h2>
+      <a class="more" href="support.html">Visit support<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div>
+      <details><summary>Do I need an Apple Watch?</summary><p>You can play a whole match on iPhone alone. With Apple Watch, you can leave your iPhone at courtside for everyone to see. Keep Tondelo open on your connected iPhone to see the score update live.</p></details>
+      <details><summary>Can I score offline?</summary><p>Yes. Start a Quick match on Apple Watch even when your iPhone is out of range. You can also start new rounds of a tournament that has already synced. Your results sync when the devices reconnect.</p></details>
+      <details><summary>Which rules can I choose?</summary><p>In Settings → Match defaults, save a format and deuce rule for each mode. Regular and Quick matches start with Star point and best of three. Tournaments start with Golden point and one set. You can also choose Advantage or a super tie-break to 10 in place of a third set.</p></details>
+      <details><summary>How do I correct a point?</summary><p>Swipe towards the team whose last point you want to take back. Swipe left for the team on the left, right for the team on the right. The other team keeps its points.</p></details>
+      <details><summary>Do I need a subscription?</summary><p>You pay once. Tondelo works without an account, ads or tracking. Your match history stays on your iPhone. <a href="privacy.html">Read the privacy policy</a>.</p></details>
+    </div>
   </section>
-  <section>
-    <h2>Play offline</h2>
-    <p>Your match history stays on your iPhone. No account, ads or tracking. Pay once, with no subscription.</p>
-    <p><a href="support.html">Learn how to score</a> · <a href="privacy.html">How Tondelo handles your data</a></p>
-  </section>
-  <!-- Future App Store badge -->
 </main>
-<footer><nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="de/index.html" lang="de">Deutsch</a></nav><small>© 2026 Marco Florez · Made in Switzerland</small></footer>
+<dialog aria-labelledby="tour-title">
+  <div class="tour-head"><p class="label">Scoring demo</p><button type="button" class="close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div class="tour-screen phone board"></div>
+  <div aria-live="polite">
+    <h2 id="tour-title"></h2>
+    <p id="caption"></p>
+  </div>
+  <div class="tour-controls">
+    <button type="button" class="pause"></button>
+    <button type="button" class="next"></button>
+    <a href="#scoreboard" class="button" hidden>Try the scoreboard<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+</dialog>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="44" height="44">Tondelo Padel</a>
+    <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="de/index.html" lang="de">Deutsch</a></nav>
+    <small>© 2026 Marco Florez · Made in Switzerland</small>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,295 @@
+/* Court and live watch */
+html:not(.ready) .js { display: none }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.hero { overflow: clip; position: relative }
+.hero > .wrap { position: relative; display: flex; align-items: center; min-height: clamp(580px, 48vw, 740px) }
+.pitch { width: 51%; padding: 66px 0 80px; position: relative; z-index: 1; pointer-events: none }
+.pitch > * { pointer-events: auto }
+.label {
+  display: flex; align-items: center; gap: 13px; font-size: .79rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--accent); line-height: 1.4;
+}
+.label::before { content: ""; width: 30px; height: 2px; background: currentColor }
+h1 {
+  margin: 26px 0 24px -.05em; font-size: clamp(3.5rem, 7.55vw, 6.75rem);
+  letter-spacing: -.034em; word-spacing: .018em; line-height: 1.02; font-weight: 780;
+}
+h1 em { color: var(--accent); font-style: normal }
+h1:lang(de) { font-size: clamp(2.75rem, 5.55vw, 5rem) }
+.lead { max-width: min(94%, 455px); font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.55; letter-spacing: -.006em; text-wrap: pretty; color: #c0c4ce }
+.actions, .button, .tour-launch, .mini, .controls, .mini button, .controls button, .more, .tour-head, .tour-controls {
+  display: flex; align-items: center;
+}
+.actions { margin-top: 34px; gap: clamp(20px, 2.5vw, 40px); flex-wrap: wrap }
+.button, .tour-launch { font-size: 1.01rem; min-height: 56px; font-weight: 650; letter-spacing: -.015em }
+.button { justify-content: center; background: var(--accent); color: #080909; text-decoration: none; padding: 12px 23px; border-radius: 12px; gap: 22px }
+.button svg { stroke-width: 2.25; transition: transform .2s }
+.button:hover { color: black; background: #efff65; transform: translateY(-2px) }
+.button:hover svg { transform: translateY(3px) }
+.tour-launch { gap: 10px }
+.tour-launch svg { stroke-width: 1.6 }
+.scene { position: absolute; right: 0; height: 100%; width: 54%; top: 0 }
+.photo {
+  position: absolute; left: 53%; top: 53%; translate: -50% -50%;
+  width: 128%; aspect-ratio: 1; transform: translate(var(--x,0), var(--y,0)); transition: transform .55s ease-out;
+}
+.court {
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 1%, #000 27% 96%, transparent), linear-gradient(transparent 2%, #000 18% 86%, transparent);
+  mask-composite: intersect;
+}
+.watch {
+  width: 41%; aspect-ratio: 422/514; position: absolute; left: 47.4%; top: 44.5%;
+  transform: translate(-50%, -50%) rotate(11.6deg) skewX(-1deg);
+}
+.watch img { border-radius: 21% }
+.hint, .mini { position: absolute; left: 3%; bottom: 16%; color: white }
+.hint {
+  font-family: "Bradley Hand","Segoe Print","Comic Sans MS",cursive;
+  font-size: clamp(1.1rem,1.7vw,1.5rem); font-weight: bold; transform: rotate(-9deg);
+  pointer-events: none; text-shadow: 0 2px 8px #000;
+}
+.hint svg { position: absolute; left: 74%; bottom: 92%; transform: rotate(2deg); width: 3.1em; height: auto }
+.hint:lang(de) { left: 2% }
+.mini { left: 3%; bottom: 8%; background: #090b10e6; border-radius: 30px; border: 1px solid #ffffff42; font-size: .86rem }
+.mini button { gap: 7px; padding: 0 14px; min-height: 44px }
+.mini button + button { border-left: 1px solid #ffffff38 }
+.benefits { border-block: 1px solid var(--line); background: #101114 }
+.benefits ul {
+  display: grid; grid-template-columns: repeat(4, 1fr); list-style: none;
+  min-height: 106px; padding: 0; align-items: center;
+}
+.benefits li {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-size: clamp(.94rem,1.28vw,1.12rem); font-weight: 550; letter-spacing: -.015em;
+}
+.benefits svg { color: var(--accent); stroke-width: 1.65 }
+.benefits li + li { border-left: 1px solid #34363c }
+
+/* Scoring and features */
+section.wrap { padding-block: clamp(72px, 8vw, 120px); scroll-margin-top: 8px }
+section.wrap + section.wrap { border-top: 1px solid var(--line) }
+h2 { font-size: clamp(2.45rem, 4.1vw, 3.75rem); margin: 20px 0; font-weight: 750 }
+section.wrap p:not(.label) { font-size: clamp(1rem, 1.3vw, 1.13rem); max-width: 53ch }
+.demo, .faq { display: grid; grid-template-columns: 36% 57%; justify-content: space-between; align-items: center }
+.settings { margin-top: 28px }
+.settings label { font-weight: 600; margin-right: 14px; display: inline-block }
+select { border-radius: 9px; background: #181a1f; padding: 10px; border: 1px solid #34373e; min-height: 44px }
+#explanation { min-height: 4.8em; margin-top: 10px }
+#explanation p { font-size: .95rem }
+#explanation small { color: var(--muted); display: block; margin-top: 5px }
+.palette { display: flex; gap: 6px; margin-top: 14px }
+.palette button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid transparent }
+.palette [aria-pressed="true"] { border-color: white }
+.palette span { display: block; margin: auto; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(115deg,var(--a) 49%, var(--b) 51%) }
+.palette button:hover { transform: scale(1.08) }
+:root, [data-pair="0"] { --a: #4c9bff; --b: #e4f53b }
+[data-pair="1"] { --a: #ff4d4d; --b: #34d35a }
+[data-pair="2"] { --a: #ff8a3d; --b: #3dd9c8 }
+[data-pair="3"] { --a: #b57bff; --b: #9be84a }
+[data-pair="4"] { --a: #ff5fa2; --b: #38c8ff }
+.controls { justify-content: center; gap: 10px; margin-top: 20px }
+.controls button, .tour-controls button { min-height: 46px; background: #181a1f; padding: 9px 18px; font-weight: 550; border-radius: 10px; gap: 10px; font-size: .95rem }
+button:disabled { opacity: .5; cursor: default; color: var(--muted) }
+.features { position: relative; min-height: 770px; display: grid; align-items: center }
+.features > div { width: 47%; margin-left: auto }
+.features h2 { margin-bottom: 36px }
+.capture {
+  position: absolute; inset-block: 12%; left: 0; width: 44%; display: grid; place-items: center;
+  border-radius: 28px; border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(ellipse at 60% 45%, #133564, transparent 72%), #0c1627;
+}
+.features:has(details[open]) .fallback { display: none }
+.capture::before {
+  content: ""; position: absolute; width: 75%; aspect-ratio: 1/2; border: 3px solid #4c9bff36;
+  transform: rotate(32deg);
+  background: linear-gradient(#4c9bff36,#4c9bff36) center/3px 70% no-repeat,
+    linear-gradient(#4c9bff36,#4c9bff36) center/100% 3px no-repeat,
+    linear-gradient(#4c9bff36,#4c9bff36) center 15%/100% 3px no-repeat,
+    linear-gradient(#4c9bff36,#4c9bff36) center 85%/100% 3px no-repeat;
+}
+.capture img { border: 1px solid #ffffff59; position: relative; box-shadow: 0 24px 60px #0006 }
+.capture .small { width: min(65%, 254px); border-radius: 20% / 17% }
+.capture .tall { width: min(64%, 246px); border-radius: 14% / 6.5% }
+section details { border-top: 1px solid var(--line) }
+section details:last-child { border-bottom: 1px solid var(--line) }
+section summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: clamp(1.12rem,1.55vw,1.36rem); letter-spacing: -.025em; font-weight: 600 }
+section summary::after {
+  content: ""; width: 16px; height: 16px; flex: none; transition: transform .25s; background:
+    linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat,
+    linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+}
+section details[open] summary { color: var(--accent) }
+section details[open] summary::after { transform: rotate(45deg) }
+section details p { padding-bottom: 25px }
+.faq { align-items: start }
+.more { width: fit-content; text-decoration: none; color: var(--accent); gap: 10px; min-height: 44px; font-weight: 600 }
+.more:hover svg { transform: translateX(4px) }
+
+/* Short, self-contained scoring walkthrough */
+dialog { width: min(92%, 680px); border: 1px solid #363942; border-radius: 24px; padding: clamp(16px, 4vw, 36px); color: var(--ink); background: #111318; overscroll-behavior: contain }
+dialog::backdrop { background: #000c; backdrop-filter: blur(10px) }
+html:has(dialog[open]) { overflow: hidden }
+.tour-head, .tour-controls { justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.close { display: grid; place-items: center; width: 44px; height: 44px }
+.tour-screen { margin: 18px 0 22px }
+dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
+#caption { min-height: 3.2em }
+.tour-controls { margin-top: 20px }
+.tour-controls .button { min-height: 46px; padding: 10px 16px; gap: 8px; font-size: .94rem }
+
+/* Two views of the same rally log. Dimensions follow the app captures. */
+.board { container-type: inline-size; display: flex; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; font-variant-numeric: tabular-nums }
+.board img { width: 100% }
+.phone { position: relative; width: 100%; aspect-ratio: 2.17; border-radius: 7% / 15%; background: #000; overflow: hidden; border: 1px solid #41444a; box-shadow: 0 20px 70px #0006 }
+.clock, .pages, .status { position: absolute; z-index: 1; pointer-events: none; white-space: nowrap; line-height: 1.25 }
+.half {
+  position: relative; display: flex; flex: 1; justify-content: center; align-items: center;
+  color: var(--team); min-width: 0; overflow: hidden; line-height: 1; border-radius: 8%;
+}
+.half:first-of-type { --team: var(--a) }
+.half:last-of-type { --team: var(--b) }
+.half:focus-visible { outline-offset: -4px }
+.half > * { pointer-events: none }
+.half + .half::before { content: ""; width: max(1px,.45cqw); background: #393939; position: absolute; left: 0; bottom: 0; height: 100% }
+.status { top: 2.5%; left: 50%; transform: translateX(-50%); font-size: 3.9cqw }
+.board:not([data-status="set"]) .status { background: white; color: black; border-radius: 2em; padding: 0 .6em; font-size: 3cqw; font-weight: bold; top: 3.6% }
+.games, .previous, .points { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif; font-weight: 900 }
+.games, .previous { position: absolute; top: 3%; font-size: 5cqw }
+.previous { opacity: .72; font-size: 4.2cqw; top: 4% }
+.half:first-of-type .previous { left: 14% }
+.half:last-of-type .previous { right: 14% }
+.points { font-size: 26cqw; letter-spacing: 0; margin-top: -10%; transition: color .25s }
+.points.long { font-size: 21cqw }
+.lineup { position: absolute; top: 73%; width: 75%; left: 12.5%; display: flex; align-items: center; text-align: left; font-size: 5cqw; line-height: 1.08; font-weight: 500; gap: .36em; color: color-mix(in srgb, var(--team) 25%, #c4c4c4) }
+.lineup strong { display: block; font-weight: inherit }
+.serving strong { font-weight: 750; color: color-mix(in srgb, var(--team) 58%, #f5f5f5) }
+.serve { visibility: hidden; width: 1.17em }
+.serving .serve { visibility: visible }
+[data-side="left"] .serve { transform: scaleX(-1) }
+[data-side="choice"] .serve rect { stroke-dasharray: 4 3 }
+[data-side="choice"] .serve g, .phone .clock, [data-status="end"] .games, [data-status="end"] .previous { display: none }
+.board[data-status="end"] .won { background: var(--team); color: #000 }
+.won .lineup { color: black }
+.board[data-status="end"] .status { outline: 1px solid #000 }
+.watch[data-status="end"] .status { font-size: 5cqw; top: 17% }
+.watch .clock { right: 8%; top: 4%; font-weight: 600; font-size: 7.6cqw }
+.watch .pages { width: 2.5cqw; height: 2.5cqw; right: 0; top: 30%; border-radius: 100%; background: white; box-shadow: 0 4cqw #666, 0 8cqw #666 }
+.watch .status { top: 15%; font-size: 6.1cqw }
+.watch:not([data-status="set"]) .status { top: 14%; font-size: 5.7cqw }
+.watch .games { top: 23%; font-size: 6cqw }
+.watch .previous { top: 23.5%; font-size: 5cqw }
+.watch .half:first-of-type .previous { left: 2% }
+.watch .half:last-of-type .previous { right: 2% }
+.watch .half + .half::before { height: 69%; width: .7cqw }
+.watch .points { font-size: 34cqw; margin-top: 26% }
+.watch .points.long { font-size: 22cqw }
+.watch .points.ad { font-size: 30cqw }
+.watch .lineup { font-size: 6.3cqw; top: 80%; left: 12%; line-height: 1.23 }
+.watch .serve { width: 1.4em }
+.watch .half { border-radius: 17% }
+.watch[data-status="end"] .clock { color: white; mix-blend-mode: difference }
+@media (hover: hover) {
+  button.half:hover { background: color-mix(in srgb, var(--team) 8%, transparent); color: var(--team) }
+}
+
+/* Motion is decorative. Scoring is immediate. */
+@keyframes enter { from { opacity: 0; transform: translateY(22px) } }
+@keyframes settle { from { scale: 1.07; rotate: 3deg } }
+@keyframes draw { from { stroke-dashoffset: 150 } to { stroke-dashoffset: 0 } }
+@keyframes signal { from { opacity: .75; transform: scale(.4) } to { opacity: 0; transform: scale(2) } }
+@keyframes swipe { from { left: 20%; opacity: .9 } to { left: 80%; opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  :where(.pitch) > *, .hint, details[open] p, .capture img, dialog[open] { animation: enter .6s cubic-bezier(.22,.8,.3,1) backwards }
+  h1 { animation-delay: .09s }
+  .lead { animation-delay: .16s }
+  .actions { animation-delay: .22s }
+  .photo { animation: settle 1.2s cubic-bezier(.2,.75,.3,1) backwards }
+  .hint { animation-delay: .46s }
+  .hint path { stroke-dasharray: 150; animation: draw .8s .65s backwards ease-out }
+  .photo:has(+ .hint:not([hidden])) .watch .half:first-of-type::after,
+  .swipe::after {
+    content: ""; position: absolute; border-radius: 50%; width: 13cqw; aspect-ratio: 1; border: 2px solid white;
+    opacity: 0; pointer-events: none; animation: signal 1.25s 1.5s 2;
+  }
+  .swipe::after { top: 40%; background: white; width: 7%; animation: swipe .88s ease-out }
+  .reveal.seen:not(:target) { animation: enter .7s cubic-bezier(.2,.75,.3,1) }
+}
+@media (max-width: 1040px) {
+  .hero > .wrap { min-height: 530px }
+  .pitch { padding-block: 54px 65px }
+  .actions { gap: 20px }
+  .button, .tour-launch { font-size: .94rem; gap: 10px }
+  .button { padding-inline: 18px }
+  .benefits ul { min-height: 92px }
+  .demo, .faq { grid-template-columns: 40% 55% }
+  .benefits li { gap: 10px }
+  .features { min-height: 740px }
+}
+@media (max-width: 900px) {
+  .hero > .wrap { min-height: 465px }
+  .pitch { width: 53% }
+  .hint, .hint:lang(de) { left: 10%; bottom: 10%; font-size: 1rem }
+  .hint svg { left: 75%; width: 2.75em }
+  .lead { font-size: 1.05rem }
+  h1:lang(de) { font-size: 5.6vw }
+  .button, .tour-launch { min-height: 49px; gap: 7px; font-size: .9rem }
+  .button { padding-inline: 15px }
+  .actions { gap: 14px }
+  .mini { bottom: 4% }
+  .demo, .faq { grid-template-columns: minmax(0, 1fr); gap: 30px }
+  .demo > div, .faq > div { width: 100%; max-width: 650px; margin: auto }
+  .settings { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+  .settings label { margin-right: 0 }
+  #explanation, .palette { width: 100%; margin: 0 }
+  #explanation { min-height: auto }
+  .benefits li { font-size: .87rem }
+  .benefits svg { width: 22px }
+}
+@media (max-width: 760px) {
+  .hero > .wrap { display: block }
+  .pitch { width: 100%; padding: 44px 0 0; text-align: center }
+  .label { font-size: .72rem }
+  .pitch .label { justify-content: center }
+  .pitch .label::before { display: none }
+  h1 { font-size: clamp(3rem, 13.7vw, 5.35rem); margin: 16px auto }
+  h1:lang(de) { font-size: clamp(2.15rem, 10.3vw, 4.45rem) }
+  .lead { margin: auto; max-width: min(460px,100%); font-size: 1.02rem; text-wrap: pretty }
+  .actions { justify-content: center; margin-top: 22px; gap: 20px }
+  .scene { width: min(114%, 570px); aspect-ratio: 1.13; height: auto; position: relative; left: 50%; translate: -50%; margin-top: 18px }
+  .photo { width: 110%; top: 55%; left: 52% }
+  .court { mask-image: linear-gradient(transparent 4%, #000 22% 78%, transparent 94%) }
+  .hint, .hint:lang(de) { left: 5%; bottom: 17%; font-size: clamp(.8rem, 3.65vw, 1.14rem) }
+  .hint svg { width: 2.75em; left: 56%; bottom: 112% }
+  .mini { left: 50%; transform: translateX(-50%); bottom: 3% }
+  .benefits ul { grid-template-columns: 1fr 1fr; padding: 23px 0; row-gap: 22px }
+  .benefits li { justify-content: start; padding-left: 12%; font-size: .96rem }
+  .benefits li:nth-child(odd) { border-left: none }
+  .features { min-height: auto }
+  .features > div { width: 100% }
+  .capture.fallback { display: none }
+  .capture { position: relative; width: 100%; height: 390px; margin-bottom: 22px; border-radius: 20px }
+  .capture .tall { width: 164px }
+  .capture .small { width: 220px }
+  .features details { scroll-margin-top: 20px }
+  .controls button { padding-inline: 12px; font-size: .86rem }
+  .more { margin-top: -10px }
+}
+@media (max-width: 560px) {
+  .pitch { padding-top: 30px }
+  .benefits li { padding-left: 6%; font-size: .85rem }
+  .benefits li:nth-child(even) { padding-left: 9% }
+  .button, .tour-launch { gap: 6px }
+  .tour-launch svg { width: 21px }
+}
+@media (max-width: 389px) {
+  .actions { gap: 12px }
+  .button, .tour-launch { font-size: .82rem }
+  .button { padding-inline: 10px }
+  .actions:lang(de) { gap: 8px }
+  .actions:lang(de) > * { font-size: .78rem; gap: 4px }
+  .benefits li { font-size: .77rem; gap: 6px; padding-left: 3% }
+  .settings { font-size: .94rem }
+  .hint, .hint:lang(de) { left: 5%; font-size: .77rem }
+}
