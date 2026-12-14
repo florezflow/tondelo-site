@@ -9,13 +9,16 @@
 <meta property="og:description" content="Zähle Punkte auf dem iPhone oder der Apple Watch, halte deine Runden im Americano und Mexicano fest und sieh dir deine Padel-Resultate offline an.">
 <meta property="og:image" content="https://tondelo.app/assets/icon.png">
 <link rel="alternate" hreflang="en" href="../index.html">
-<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="de" href="index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt" href="../pt/index.html">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/home.css">
 <script defer src="../assets/score.js"></script>
 <script defer src="../assets/home.js"></script>
+<script defer src="../assets/navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -26,8 +29,16 @@
       <a href="#faq">FAQ</a>
       <a href="support.html">Hilfe</a></nav>
   <div class="tools">
-    <div class="languages"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><a href="../index.html" lang="en" aria-label="English">EN</a><i></i><a href="../de/index.html" lang="de" aria-label="Deutsch" aria-current="page">DE</a></div>
-    <details class="menu">
+    <details class="languages" name="navigation">
+      <summary aria-label="Sprache · Deutsch"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>DE</summary>
+      <nav aria-label="Sprache">
+        <a href="../index.html" lang="en">English</a>
+        <a href="index.html" lang="de" aria-current="page">Deutsch</a>
+        <a href="../es/index.html" lang="es">Español</a>
+        <a href="../pt/index.html" lang="pt">Português</a>
+      </nav>
+    </details>
+    <details class="menu" name="navigation">
       <summary aria-label="Menü"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary>
       <nav aria-label="Mobile Navigation"><a href="#scoreboard">Spielstand</a>
       <a href="#features">Funktionen</a>
@@ -166,10 +177,38 @@
     <a href="#scoreboard" class="button" hidden>Spielstand testen<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
   </div>
 </dialog>
+<script type="application/json" id="demo-text">
+{
+  "scoreboard": "Spielstand",
+  "set": "Satz 2",
+  "end": "Satz 2 gewonnen",
+  "adv1": "Vorteil 1 von 2",
+  "adv2": "Vorteil 2 von 2",
+  "restart": "Satz 2 · Erneut tippen",
+  "point": "Punkt für",
+  "again": "Nochmals spielen",
+  "replayHint": "Zum Wiederholen tippen.",
+  "left": "{name} schlägt von links auf.",
+  "right": "{name} schlägt von rechts auf.",
+  "choice": "{name} schlägt auf. Das Rückschlagteam wählt.",
+  "next": "Weiter",
+  "replay": "Wiederholen",
+  "play": "Abspielen",
+  "pause": "Pause",
+  "steps": [
+    ["Tippe aufs Siegerteam.", "Sam und Alex führen 30 : 0. Ines schlägt von rechts auf. Schau, was beim nächsten Punkt für ihr Team passiert."],
+    ["Jetzt von links.", "Ein Tipp rechts und es steht 30 : 15. Der Punkt zeigt, von wo Ines jetzt aufschlägt."],
+    ["Falscher Punkt? Wischen.", "Wische nach rechts, um den letzten Punkt des rechten Teams zurückzunehmen. Auch der Aufschlag stimmt wieder."],
+    ["Spielball.", "Sam und Alex gewinnen den Ballwechsel. Ein Tipp links bringt sie auf 40 : 0."],
+    ["Jetzt schlägt Alex auf.", "Sam und Alex gewinnen das Spiel und führen 5 : 3. Tondelo wechselt den Aufschlag und beginnt das nächste Spiel bei 0 : 0."]
+  ]
+}
+</script>
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="44" height="44">Tondelo Padel</a>
-    <nav><a href="privacy.html">Datenschutz</a><a href="support.html">Hilfe</a><a href="../index.html" lang="en">English</a></nav>
+    <nav><a href="privacy.html">Datenschutz</a><a href="support.html">Hilfe</a></nav>
+    <nav aria-label="Sprache"><a href="../index.html" lang="en">English</a><a href="../es/index.html" lang="es">Español</a><a href="../pt/index.html" lang="pt">Português</a></nav>
     <small>© 2026 Marco Florez · Made in Switzerland</small>
   </div>
 </footer>

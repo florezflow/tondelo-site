@@ -57,3 +57,31 @@ for (const engine of [webkit, chromium]) {
     await check(['0', '30'], ['5', '3'], ['rgb(255, 95, 162)', 'rgb(56, 200, 255)']);
   });
 }
+
+for (const engine of [webkit, chromium]) {
+  test(engine.name() + ' switches languages and localizes the score and walkthrough', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce'
+    });
+    await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
+    for (const [lang, advantage, play] of [
+      ['es', 'Ventaja 1 de 2', 'Reproducir'], ['pt', 'Vantagem 1 de 2', 'Reproduzir'],
+      ['de', 'Vorteil 1 von 2', 'Abspielen'], ['en', 'Advantage 1 of 2', 'Play']
+    ]) {
+      await page.locator('.languages summary').tap();
+      await page.locator('.languages [lang="' + lang + '"]').tap();
+      await page.waitForSelector('html[lang="' + lang + '"]');
+      await page.locator('.watch .half').first().tap();
+      assert.equal(await page.locator('.play .status').textContent(), advantage);
+      assert.ok((await page.locator('#announcement').textContent()).includes(advantage));
+      await page.locator('.tour-launch').tap();
+      assert.equal(await page.locator('.pause').textContent(), play);
+      for (let step = 1; step <= 4; step++) await page.locator('.next').tap();
+      assert.ok(await page.locator('.tour-controls a').isVisible());
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.watch .status').textContent(), advantage);
+    }
+  });
+}

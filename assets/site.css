@@ -30,7 +30,7 @@ svg { flex-shrink: 0 }
 .wrap { width: min(100% - 2 * var(--gutter), 1230px); margin-inline: auto }
 .skip { position: fixed; z-index: 10; left: 1em; top: -10em; background: #000; padding: .8em }
 .skip:focus { top: 1em }
-header, footer .wrap, nav, .brand, .tools, .languages, .menu summary, .languages a {
+header, footer .wrap, nav, .brand, .tools, .tools summary {
   display: flex;
   align-items: center;
 }
@@ -40,12 +40,20 @@ header a, footer a { text-decoration: none }
 .brand { font-size: 1.36rem; font-weight: 750; letter-spacing: -.025em; gap: 12px; white-space: nowrap }
 .brand img { border-radius: 24%; border: 1px solid #34363a }
 nav { gap: clamp(24px, 3vw, 50px); color: #d9dbe0; font-size: .97rem }
-nav a, .languages a { padding-block: 12px }
-.languages { font-size: .83rem; font-weight: 650; color: var(--muted) }
-.languages svg { margin-right: 3px; color: var(--ink) }
-.languages a { justify-content: center; min-width: 44px; min-height: 44px }
-.languages a:last-child { margin-right: -12px }
-.languages i { width: 1px; height: 13px; background: #43454c }
+nav a { padding-block: 12px }
+.tools nav {
+  position: absolute; top: 95%; right: 0; box-shadow: 0 18px 48px #0009;
+  display: grid; gap: 0; padding: 8px 22px; border: 1px solid var(--line);
+  border-radius: 16px; background: #15171b;
+}
+.tools a + a { border-top: 1px solid var(--line) }
+.languages summary { gap: 8px; min-height: 44px; font-size: .85rem; font-weight: 650 }
+.languages summary::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg)
+}
+.languages[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.languages nav { min-width: 168px }
 .languages [aria-current] { color: var(--accent) }
 .menu { display: none }
 footer { border-top: 1px solid var(--line) }
@@ -67,28 +75,21 @@ footer small { color: var(--muted) }
   header > nav { display: none }
   .menu { display: block; margin: 0 -10px 0 14px }
   .menu summary { height: 44px; width: 44px; justify-content: center }
-  .menu nav {
-    position: absolute; top: 95%; inset-inline: 0; box-shadow: 0 18px 48px #0009;
-    display: grid; gap: 0; padding: 8px 22px; border: 1px solid var(--line);
-    border-radius: 16px; background: #15171b;
-  }
-  .menu a + a { border-top: 1px solid var(--line) }
+  .menu nav { left: 0 }
   .brand { font-size: 1.16rem; gap: 9px }
   .brand img { width: 37px }
-  footer .wrap { padding-block: 28px }
+  footer .wrap { padding-block: 28px; flex-direction: column; gap: 10px }
 }
 @media (max-width: 600px) {
   :root { --gutter: 5.5vw }
-  .languages svg { display: none }
   .brand { font-size: 1.1rem }
-  footer .wrap { flex-direction: column; gap: 10px }
   footer nav { gap: 18px }
   .page { margin-block: 40px 64px }
 }
 @media (max-width: 365px) {
   .brand { font-size: 1rem; gap: 6px }
   .brand img { width: 32px }
-  .menu { margin-left: 4px }
+  .menu { margin-left: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { animation: none !important; transition: none !important }

@@ -1,14 +1,14 @@
 # Tondelo Padel
 
-Open `index.html` or `de/index.html` locally. The site has no build step, external scripts, tracking or browser storage. Without JavaScript, visitors see the app captures and can read the features, FAQ, support and privacy pages.
+Open `index.html`, `de/index.html`, `es/index.html` or `pt/index.html` locally. The site has no build step, external scripts, tracking or browser storage. Without JavaScript, visitors see the app captures and can read the features, FAQ, support and privacy pages.
 
 ## Test the demo
 
-Run `node --test` to check the scoring rules. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
+Run `node --test` to check scoring, language links and the localized demo copy. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
 
-With Playwright and its WebKit and Chromium browsers installed, run `node tests/touch.cjs` to check taps, swipes, keyboard scoring and team colours. Touch browsers can keep a button hovered after a tap. Check the colours at advantage and again after the game.
+With Playwright and its WebKit and Chromium browsers installed, run `node tests/touch.cjs` to check taps, swipes, keyboard scoring, team colours, language switching and the translated walkthrough. Touch browsers can keep a button hovered after a tap. Check the colours at advantage and again after the game.
 
-In both languages, tap each team, swipe towards a team to undo its last point, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
+In all four languages, tap each team, swipe towards a team to undo its last point, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
 
 ## What the App Store and the app rely on
 
@@ -19,11 +19,13 @@ In both languages, tap each team, swipe towards a team to undo its last point, t
 | `https://tondelo.app/support.html` | Support URL in App Store Connect |
 | `support@tondelo.app` | The app's support address, and the contact on the privacy and support pages |
 
-German versions are under `/de/`. Keep these paths.
+The English pages stay at the root. Swiss German uses `/de/`, Spanish (Spain) uses `/es/` and Portuguese (Portugal) uses `/pt/`. Keep the same filenames in each folder so the language switcher and app links open the corresponding page.
+
+Each homepage holds its own scoreboard announcements and five walkthrough steps in the `demo-text` JSON block. Keep the `{name}` placeholder for the server in every language. The demo reads the deuce rule names from the dropdown and uses the same scoring logic in every language.
 
 ## Keep the release content together
 
-For each change in `florezflow/tondelo`, compare both languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use demo data. Copy these raw PNGs for both `en` and `de`. Match alt text and intrinsic sizes to each capture.
+For each change in `florezflow/tondelo`, compare all four languages here with the final app, its `docs/app-store.md` listing and the iPhone and Apple Watch screenshots in `docs/app-store/screenshots`. Update affected home, support and privacy text in the same task. Use demo data. Copy these raw PNGs for `en`, `de`, `es` and `pt`. Match alt text and intrinsic sizes to each capture.
 
 | Release screenshot | Website asset |
 |---|---|

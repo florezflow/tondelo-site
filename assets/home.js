@@ -1,14 +1,10 @@
 (() => {
-  const de = document.documentElement.lang === 'de';
-  const t = (en, german) => de ? german : en;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const labels = {
-    set: t('Set 2', 'Satz 2'), end: t('Set 2 won', 'Satz 2 gewonnen'), breaker: 'Tie-break',
-    star: t('Star point', 'Star Point'), golden: t('Golden point', 'Golden Point'),
-    adv1: t('Advantage 1 of 2', 'Vorteil 1 von 2'), adv2: t('Advantage 2 of 2', 'Vorteil 2 von 2')
-  };
-  const pairs = ['Sam & Alex', 'Ines & Jo'];
   const rule = document.querySelector('#rule');
+  const labels = JSON.parse(document.querySelector('#demo-text').textContent);
+  labels.breaker = 'Tie-break';
+  for (const option of rule.options) labels[option.value] = option.text;
+  const pairs = ['Sam & Alex', 'Ines & Jo'];
   const watch = document.querySelector('.watch');
   const phone = document.querySelector('.play .phone');
   const boards = [watch, phone];
@@ -38,15 +34,14 @@
       <${tag} class="half">${half}</${tag}><${tag} class="half">${half}</${tag}>`;
     board.setAttribute('role', 'group');
     if (live) board.setAttribute('aria-describedby', 'announcement');
-    board.setAttribute('aria-label', (board === watch ? 'Apple Watch' : 'iPhone') + ' · ' + t('Scoreboard', 'Spielstand'));
+    board.setAttribute('aria-label', (board === watch ? 'Apple Watch' : 'iPhone') + ' · ' + labels.scoreboard);
   }
 
   function render(board, state, highlight) {
     const { games, display, players, serving, side, status, winner } = state;
     board.dataset.status = status;
     board.dataset.side = side;
-    board.querySelector('.status').textContent = winner === null ? labels[status]
-      : t('Set 2 · Tap to replay', 'Satz 2 · Erneut tippen');
+    board.querySelector('.status').textContent = winner === null ? labels[status] : labels.restart;
     board.querySelectorAll('.half').forEach((el, i) => {
       const active = serving === i && winner === null;
       el.classList.toggle('serving', active);
@@ -61,8 +56,7 @@
       el.querySelector('.partner').textContent = players[i][0];
       el.querySelector('strong').textContent = players[i][1];
       if (el.tagName === 'BUTTON') {
-        const action = winner === null ? t('Point for ', 'Punkt für ') : t('Play again', 'Nochmals spielen');
-        el.setAttribute('aria-label', winner === null ? action + pairs[i] + ', ' + display[i] : action);
+        el.setAttribute('aria-label', winner === null ? `${labels.point} ${pairs[i]}, ${display[i]}` : labels.again);
       }
       el.getAnimations().forEach(animation => animation.cancel());
       points.getAnimations().forEach(animation => animation.cancel());
@@ -83,13 +77,10 @@
     document.querySelector('.hint').hidden = highlight !== undefined;
     document.querySelector('.mini').hidden = highlight === undefined;
     const { games, display, players, serving, side, status, winner } = score;
-    const server = players[serving][1];
-    const service = side === 'choice' ? t(server + ' serves. Receivers choose.', server + ' schlägt auf. Das Rückschlagteam wählt.')
-      : side === 'left' ? t(server + ' serves from the left.', server + ' schlägt von links auf.')
-      : t(server + ' serves from the right.', server + ' schlägt von rechts auf.');
+    const service = labels[side].replace('{name}', players[serving][1]);
     document.querySelector('#announcement').textContent = winner === null
       ? [labels[status], games.join(' – '), display.join(' – '), service].join('. ')
-      : [pairs[winner], labels.end, games.join(' – '), t('Tap to replay.', 'Zum Wiederholen tippen.')].join('. ');
+      : [pairs[winner], labels.end, games.join(' – '), labels.replayHint].join('. ');
   }
 
   function reset() {
@@ -157,29 +148,23 @@
   const next = dialog.querySelector('.next');
   const pause = dialog.querySelector('.pause');
   const tryIt = dialog.querySelector('a');
-  const steps = [
-    [[], t('Tap the winning pair.', 'Tippe aufs Siegerteam.'), t('Sam and Alex lead 30–0. Ines serves from the right. Watch what happens when her team wins a rally.', 'Sam und Alex führen 30 : 0. Ines schlägt von rechts auf. Schau, was beim nächsten Punkt für ihr Team passiert.')],
-    [[1], t('The serve moves left.', 'Jetzt von links.'), t('One tap on the right makes it 30–15. The dot moves with Ines to her next serving position.', 'Ein Tipp rechts und es steht 30 : 15. Der Punkt zeigt, von wo Ines jetzt aufschlägt.')],
-    [[], t('Wrong point? Swipe.', 'Falscher Punkt? Wischen.'), t('Swipe right to take back the right pair’s last point. The score and the serve go back together.', 'Wische nach rechts, um den letzten Punkt des rechten Teams zurückzunehmen. Auch der Aufschlag stimmt wieder.')],
-    [[0], t('Game point.', 'Spielball.'), t('Sam and Alex win the rally. One tap on the left brings them to 40–0.', 'Sam und Alex gewinnen den Ballwechsel. Ein Tipp links bringt sie auf 40 : 0.')],
-    [[0, 0], t('Alex serves next.', 'Jetzt schlägt Alex auf.'), t('Sam and Alex take the game and lead 5–3. Tondelo changes the server and starts the next game at 0–0.', 'Sam und Alex gewinnen das Spiel und führen 5 : 3. Tondelo wechselt den Aufschlag und beginnt das nächste Spiel bei 0 : 0.')]
-  ];
+  const ralliesByStep = [[], [1], [], [0], [0, 0]];
   let step, timer, paused;
   build(screen, false);
   function showStep(index) {
     clearTimeout(timer);
     step = index;
-    const [events, title, caption] = steps[index];
-    const ended = step === steps.length - 1;
+    const [title, caption] = labels.steps[index];
+    const ended = step === ralliesByStep.length - 1;
     dialog.querySelector('h2').textContent = title;
     dialog.querySelector('#caption').textContent = caption;
-    render(screen, scoreSet([0, 0, ...events], 'star'), index ? Number(index < 3) : undefined);
+    render(screen, scoreSet([0, 0, ...ralliesByStep[index]], 'star'), index ? Number(index < 3) : undefined);
     screen.classList.toggle('swipe', index === 2);
-    next.textContent = t('Next', 'Weiter') + ' · ' + (index + 1) + '/' + steps.length;
+    next.textContent = labels.next + ' · ' + (index + 1) + '/' + ralliesByStep.length;
     tryIt.hidden = !ended;
     if (ended && document.activeElement === next) tryIt.focus();
     next.hidden = ended;
-    pause.textContent = ended ? t('Replay', 'Wiederholen') : paused ? t('Play', 'Abspielen') : 'Pause';
+    pause.textContent = ended ? labels.replay : paused ? labels.play : labels.pause;
     if (!ended && !paused) timer = setTimeout(() => showStep(step + 1), 4100);
   }
   document.querySelector('.tour-launch').onclick = () => {
@@ -189,23 +174,12 @@
   };
   next.onclick = () => showStep(step + 1);
   pause.onclick = () => {
-    const replay = step === steps.length - 1;
+    const replay = step === ralliesByStep.length - 1;
     paused = replay ? motion.matches : !paused;
     showStep(replay ? 0 : step);
   };
   dialog.querySelector('.close').onclick = tryIt.onclick = () => dialog.close();
   dialog.addEventListener('close', () => clearTimeout(timer));
-
-  const menu = document.querySelector('.menu');
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.menu summary')) menu.open = false;
-  });
-  document.addEventListener('keydown', e => {
-    if (menu.open && e.key === 'Escape') {
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    }
-  });
 
   // Keep the expanded feature in view as the previous screenshot collapses.
   const features = document.querySelectorAll('.features details');
