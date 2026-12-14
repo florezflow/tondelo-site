@@ -15,7 +15,7 @@ h1 {
   letter-spacing: -.034em; word-spacing: .018em; line-height: 1.02; font-weight: 780;
 }
 h1 em { color: var(--accent); font-style: normal }
-h1:lang(de) { font-size: clamp(2.75rem, 5.55vw, 5rem) }
+h1:is(:lang(de), :lang(es), :lang(pt)) { font-size: clamp(2.75rem, 5.55vw, 5rem) }
 .lead { max-width: min(94%, 455px); font-size: clamp(1.12rem, 1.5vw, 1.3rem); line-height: 1.55; letter-spacing: -.006em; text-wrap: pretty; color: #c0c4ce }
 .actions, .button, .tour-launch, .mini, .controls, .mini button, .controls button, .more, .tour-head, .tour-controls {
   display: flex; align-items: center;
@@ -234,7 +234,7 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
   .hint, .hint:lang(de) { left: 10%; bottom: 10%; font-size: 1rem }
   .hint svg { left: 75%; width: 2.75em }
   .lead { font-size: 1.05rem }
-  h1:lang(de) { font-size: 5.6vw }
+  h1:is(:lang(de), :lang(es), :lang(pt)) { font-size: 5.6vw }
   .button, .tour-launch { min-height: 49px; gap: 7px; font-size: .9rem }
   .button { padding-inline: 15px }
   .actions { gap: 14px }
@@ -255,7 +255,7 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
   .pitch .label { justify-content: center }
   .pitch .label::before { display: none }
   h1 { font-size: clamp(3rem, 13.7vw, 5.35rem); margin: 16px auto }
-  h1:lang(de) { font-size: clamp(2.15rem, 10.3vw, 4.45rem) }
+  h1:is(:lang(de), :lang(es), :lang(pt)) { font-size: clamp(2.15rem, 10.3vw, 4.45rem) }
   .lead { margin: auto; max-width: min(460px,100%); font-size: 1.02rem; text-wrap: pretty }
   .actions { justify-content: center; margin-top: 22px; gap: 20px }
   .scene { width: min(114%, 570px); aspect-ratio: 1.13; height: auto; position: relative; left: 50%; translate: -50%; margin-top: 18px }
