@@ -7,19 +7,38 @@ const languages = ['en', 'de', 'es', 'pt'];
 const page = (lang, file) => resolve(__dirname, '..', lang === 'en' ? '' : lang, file);
 const read = file => readFileSync(file, 'utf8');
 
+const url = (lang, file) => 'https://tondelo.app/' + (lang === 'en' ? '' : lang + '/') +
+  (file === 'index.html' ? '' : file);
+
+test('robots points to the sitemap of exactly twelve public pages', () => {
+  assert.match(read(page('en', 'robots.txt')), /Sitemap: https:\/\/tondelo\.app\/sitemap\.xml/);
+  const sitemap = read(page('en', 'sitemap.xml'));
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(urls.sort(), languages.flatMap(lang =>
+    ['index.html', 'privacy.html', 'support.html'].map(file => url(lang, file))).sort());
+});
+
 for (const lang of languages) {
   test(lang + ' language links stay on the same page and include all four versions', () => {
     for (const file of ['index.html', 'support.html', 'privacy.html', '404.html']) {
       const current = page(lang, file);
       const html = read(current);
       assert.ok(html.includes('<html lang="' + lang + '">'));
+      if (file === '404.html') {
+        assert.ok(html.includes('<meta name="robots" content="noindex">'));
+      } else {
+        assert.ok(html.includes('<link rel="canonical" href="' + url(lang, file) + '">'));
+        assert.ok(html.includes('<meta property="og:url" content="' + url(lang, file) + '">'));
+        assert.ok(html.includes('<meta property="og:type" content="website">'));
+      }
+      assert.ok(html.includes('hreflang="x-default" href="' + url('en', file) + '"'));
       const header = html.match(/<header[^>]*>([\s\S]*?)<\/header>/)[1];
       const links = [...header.matchAll(/<a href="([^"]+)" lang="([^"]+)"([^>]*)>/g)];
       assert.deepEqual(links.map(link => link[2]).sort(), [...languages].sort());
       for (const [, href, target, attributes] of links) {
         assert.equal(resolve(dirname(current), href), page(target, file));
         assert.equal(attributes.includes('aria-current="page"'), target === lang);
-        assert.ok(html.includes('hreflang="' + target + '" href="' + href + '"'));
+        assert.ok(html.includes('hreflang="' + target + '" href="' + url(target, file) + '"'));
       }
     }
   });
@@ -34,7 +53,7 @@ for (const lang of languages) {
                        'again', 'replayHint', 'next', 'replay', 'play', 'pause']) {
       assert.ok(labels[key].trim(), key);
     }
-    for (const side of ['left', 'right', 'choice']) assert.match(labels[side], /\{name\}/);
+    for (const side of ['left', 'right', 'choice', 'undoTeam']) assert.match(labels[side], /\{name\}/);
     assert.equal(labels.steps.length, 5);
     for (const [title, caption] of labels.steps) assert.ok(title.trim() && caption.trim());
   });
