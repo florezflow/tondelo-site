@@ -2,13 +2,20 @@
 
 Open `index.html`, `de/index.html`, `es/index.html` or `pt/index.html` locally. The site has no build step, external scripts, tracking or browser storage. Without JavaScript, visitors see the app captures and can read the features, FAQ, support and privacy pages.
 
+## Launch day
+
+Once the app is available, find the `Launch day` comment in each of the four
+`index.html` files. Replace the availability paragraph immediately below it
+with the localized link paragraph in the comment. Check that all four open
+https://apps.apple.com/app/id6844581112 and refresh the homepage references.
+
 ## Test the demo
 
 Run `node --test` to check scoring, language links and the localized demo copy. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
 
 With Playwright and its WebKit and Chromium browsers installed, run `node tests/touch.cjs` to check taps, swipes, keyboard scoring, team colours, language switching and the translated walkthrough. Touch browsers can keep a button hovered after a tap. Check the colours at advantage and again after the game.
 
-In all four languages, tap each team, swipe towards a team to undo its last point, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
+In all four languages, tap each team, swipe towards a team to undo its last point, tab past each board to undo either pair’s last point with Enter or Space, try all three rules and switch colours. Check the walkthrough with reduced motion and keyboard navigation. Verify the feature images, FAQ, language links and mobile menu.
 
 ## What the App Store and the app rely on
 

@@ -74,6 +74,11 @@
     rallies.length = score.consumed;
     boards.forEach(board => render(board, score, highlight));
     document.querySelectorAll('[data-undo]').forEach(btn => { btn.disabled = !rallies.length; });
+    document.querySelectorAll('.corrections').forEach(group => {
+      group.querySelectorAll('button').forEach((button, team) => {
+        button.setAttribute('aria-disabled', !rallies.includes(team));
+      });
+    });
     document.querySelector('.hint').hidden = highlight !== undefined;
     document.querySelector('.mini').hidden = highlight === undefined;
     const { games, display, players, serving, side, status, winner } = score;
@@ -103,6 +108,17 @@
 
   for (const board of boards) {
     build(board, true);
+    // Keep corrections outside the swipe targets and in the tab order.
+    const corrections = document.createElement('div');
+    corrections.className = 'corrections';
+    for (const [team, name] of pairs.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = labels.undoTeam.replace('{name}', name);
+      button.onclick = () => undo(team);
+      corrections.append(button);
+    }
+    board.after(corrections);
     let press;
     board.addEventListener('pointercancel', () => { press = null; });
     board.querySelectorAll('button').forEach((button, team) => {

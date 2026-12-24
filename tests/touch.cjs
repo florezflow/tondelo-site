@@ -85,3 +85,57 @@ for (const engine of [webkit, chromium]) {
     }
   });
 }
+
+for (const engine of [webkit, chromium]) {
+  test(engine.name() + ' keeps nested missing paths and translates the root 404', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.route('https://tondelo.app/**', route => {
+      const path = new URL(route.request().url()).pathname;
+      const missing = path.endsWith('/missing');
+      return route.fulfill({
+        status: missing ? 404 : 200,
+        path: resolve(__dirname, '..', missing ? '404.html' : path.slice(1))
+      });
+    });
+    for (const lang of ['de', 'es', 'pt', 'en']) {
+      const url = 'https://tondelo.app/' + (lang === 'en' ? 'other/de' : lang + '/deep') + '/missing';
+      assert.equal((await page.goto(url)).status(), 404);
+      await page.waitForSelector('html[lang="' + lang + '"]');
+      assert.equal(page.url(), url);
+      assert.equal(await page.locator('header [aria-current]').getAttribute('lang'), lang);
+      assert.equal(await page.locator('main a').evaluate(a => a.href),
+        'https://tondelo.app/' + (lang === 'en' ? '' : lang + '/') + 'index.html');
+      await page.locator('summary').click();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('details').getAttribute('open'), null);
+    }
+  });
+
+  test(engine.name() + ' offers keyboard corrections for either team on both boards', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    // With macOS default keyboard settings, Option-Tab includes buttons in WebKit.
+    const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+    for (const lang of ['', 'de', 'es', 'pt']) {
+      await page.goto(pathToFileURL(resolve(__dirname, '..', lang, 'index.html')).href);
+      for (const board of ['.watch', '.play .phone']) {
+        await page.locator('.controls [data-reset]').click();
+        await page.locator(board + ' .half').last().focus();
+        await page.keyboard.press(tab);
+        const buttons = page.locator(board + ' + .corrections button');
+        assert.equal(await buttons.first().evaluate(b => b === document.activeElement), true);
+        assert.match(await buttons.first().textContent(), /Sam & Alex/);
+        await page.keyboard.press('Enter');
+        assert.deepEqual(await page.locator('.watch .points').allTextContents(), ['15', '40']);
+        await page.keyboard.press(tab);
+        await page.keyboard.press('Space');
+        assert.deepEqual(await page.locator('.play .points').allTextContents(), ['15', '30']);
+        await page.locator('.controls [data-undo]').click();
+        assert.deepEqual(await page.locator('.watch .points').allTextContents(), ['15', '15']);
+      }
+    }
+  });
+}
