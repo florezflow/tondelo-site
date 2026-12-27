@@ -2,13 +2,6 @@
 
 Open `index.html`, `de/index.html`, `es/index.html` or `pt/index.html` locally. The site has no build step, external scripts, tracking or browser storage. Without JavaScript, visitors see the app captures and can read the features, FAQ, support and privacy pages.
 
-## Launch day
-
-Once the app is available, find the `Launch day` comment in each of the four
-`index.html` files. Replace the availability paragraph immediately below it
-with the localized link paragraph in the comment. Check that all four open
-https://apps.apple.com/app/id6844581112 and refresh the homepage references.
-
 ## Test the demo
 
 Run `node --test` to check scoring, language links and the localized demo copy. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
