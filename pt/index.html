@@ -69,7 +69,7 @@
         <div class="photo">
           <img class="court" src="../assets/courtside.webp" width="1254" height="1254" alt="" fetchpriority="high">
           <div class="watch board">
-            <img src="../assets/watch-pt.png" width="422" height="514" alt="Tondelo no Apple Watch. Sam e Alex estão a ganhar por 4–3 no segundo set e por 30–0 no jogo.">
+            <img src="../assets/watch-pt.png" width="422" height="514" alt="No Apple Watch, Sam e Alex estão a ganhar por 4–3 no segundo set e por 30–0 no jogo. A bola branca está junto a Ines, que serve do lado direito.">
           </div>
         </div>
         <div class="hint js">
@@ -78,6 +78,7 @@
         </div>
         <div class="mini js" hidden>
           <button type="button" data-undo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Anular</button>
+          <button type="button" data-opponents aria-label="Marca de serviço dos adversários em cima · Ines &amp; Jo" title="Marca de serviço dos adversários em cima · Ines &amp; Jo" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M3 13v7h7m11-7v7h-7"/></svg></button>
           <button type="button" data-reset aria-label="Reiniciar"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg></button>
         </div>
       </div>
@@ -93,7 +94,7 @@
     <div>
       <p class="label">Marcador</p>
       <h2>Joga até ao fim do set.</h2>
-      <p class="js">Toca no lado da dupla que ganhou o ponto. Desliza para o lado de uma dupla para lhe retirar o último ponto. O desenho do campo indica de onde servir e para onde apontar.</p>
+      <p class="js">Toca no lado da dupla que ganhou o ponto. Desliza para o lado de uma dupla para lhe retirar o último ponto. A bola branca indica quem serve e a marca colorida em L mostra de que lado. Se vires duas marcas curtas, a dupla que recebe escolhe o lado.</p>
       <noscript><p>Na app, toca no lado da equipa que ganhou o ponto. Desliza para o lado de uma equipa para anular o último ponto dessa equipa. Ativa o JavaScript para experimentar aqui.</p></noscript>
       <div class="settings js">
         <label for="rule">Regra aos 40 iguais</label>
@@ -119,7 +120,7 @@
     </div>
     <div class="play">
       <div class="phone board">
-        <img src="../assets/score-pt.png" width="2868" height="1320" loading="lazy" alt="Marcador no iPhone. Sam e Alex estão a ganhar por 4–3 no segundo set e por 30–0 no jogo. Ines vai servir.">
+        <img src="../assets/score-pt.png" width="2868" height="1320" loading="lazy" alt="No iPhone, Sam e Alex estão a ganhar por 4–3 no segundo set e por 30–0 no jogo. A marca no canto inferior direito indica que Ines serve do lado direito.">
       </div>
       <div class="controls js">
         <button type="button" data-undo><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Anular ponto</button>
@@ -134,7 +135,7 @@
       <h2>Dentro e fora do campo.</h2>
       <details name="feature" open>
         <summary>Iniciar um encontro</summary>
-        <p>Escolhe «Encontro rápido» em qualquer dos dispositivos para identificar as equipas pela cor. Em «Encontro normal», escolhe os quatro jogadores no iPhone. Decide quem serve primeiro agora ou já no campo.</p>
+        <p>Num encontro normal, escolhe os quatro jogadores no iPhone e toca em «Iniciar encontro». Deixa o iPhone junto ao campo. Assim que souberem quem serve, toca em «Escolher servidor» no Apple Watch e depois num nome. Num encontro rápido, identificas cada equipa pela cor em qualquer dos dispositivos.</p>
         <div class="capture"><img class="small" src="../assets/quick-pt.png" width="422" height="514" loading="lazy" alt="Encontro rápido no Apple Watch com Star Point e um terceiro set completo."></div>
       </details>
       <details name="feature">
@@ -149,8 +150,8 @@
       </details>
       <details name="feature">
         <summary>Ver os teus resultados</summary>
-        <p>O Histórico mostra a tua percentagem de vitórias e os últimos cinco resultados dos encontros associados ao teu nome. Abre o perfil de outro jogador para ver quantas vezes ganharam juntos e quem leva a melhor nos confrontos diretos.</p>
-        <div class="capture"><img class="tall" src="../assets/history-pt.png" width="1320" height="2868" loading="lazy" alt="Histórico no iPhone com duas vitórias em três encontros e os resultados por set."></div>
+        <p>O Histórico mostra a tua percentagem de vitórias e os últimos cinco resultados. Por baixo da data e da duração, vês uma linha com o resultado de cada dupla por set. Em Pessoas, consulta quantos encontros cada pessoa jogou e quando jogou pela última vez.</p>
+        <div class="capture"><img class="tall" src="../assets/history-pt.png" width="1320" height="2868" loading="lazy" alt="Histórico no iPhone com a percentagem de vitórias, os últimos resultados e o resultado de cada dupla por set."></div>
       </details>
     </div>
     <div class="capture fallback" aria-hidden="true"><img class="small" src="../assets/watch-pt.png" width="422" height="514" loading="lazy" alt=""></div>
@@ -163,6 +164,8 @@
     </div>
     <div>
       <details><summary>Preciso de um Apple Watch?</summary><p>Podes jogar um encontro inteiro só com o iPhone. Se usares o Apple Watch, podes deixar o iPhone junto ao campo, à vista de todos. Mantém o iPhone ligado ao Apple Watch e a app Tondelo aberta para ver o marcador em direto.</p></details>
+      <details><summary>Quando escolhemos o segundo servidor?</summary><p>A troca de bolas para decidir o serviço não conta. Toca em «Escolher servidor» no Apple Watch ou em «Escolher aqui» no iPhone. O dispositivo onde marcares o primeiro ponto pergunta quem vai servir pela outra dupla no segundo jogo. O primeiro servidor termina o primeiro jogo. Também podes escolher ambos antes de começar em ••• (Opções do encontro).</p></details>
+      <details><summary>Posso mudar a posição da marca dos adversários?</summary><p>No iPhone, abre Definições → Apple Watch e ativa «Marca de serviço dos adversários em cima». A opção está desativada por predefinição. Se o teu perfil estiver associado a uma dupla, só a marca dos adversários sobe e apenas no teu Apple Watch. A esquerda e a direita mantêm-se. As marcas ficam em baixo para a tua dupla, no iPhone e nos encontros sem ligação ao teu perfil.</p></details>
       <details><summary>Posso marcar pontos sem internet?</summary><p>Sim. Podes iniciar um encontro rápido no Apple Watch mesmo que o iPhone esteja fora de alcance. Também podes iniciar novas rondas de um torneio já sincronizado. Os resultados são sincronizados quando os dispositivos voltam a ligar-se.</p></details>
       <details><summary>Que regras posso escolher?</summary><p>Em Definições → Regras por modo, guarda o formato e a regra aos 40 iguais para cada modo. Os encontros normais e rápidos começam à melhor de três sets com Star Point. Nos torneios, joga-se um set com ponto de ouro. Também podes escolher vantagem ou substituir o terceiro set por um super tie-break até aos 10 pontos.</p></details>
       <details><summary>Como corrijo um ponto?</summary><p>Desliza para o lado da equipa a que queres retirar o último ponto. Para a esquerda se for a equipa da esquerda, para a direita se for a da direita. A outra equipa mantém os seus pontos.</p></details>
@@ -203,11 +206,11 @@
   "play": "Reproduzir",
   "pause": "Pausa",
   "steps": [
-    ["Toca no lado de quem ganhou o ponto.", "Sam e Alex estão a ganhar por 30–0. Ines serve do lado direito. Vê o que acontece quando a equipa de Ines ganha um ponto."],
-    ["Agora serve do lado esquerdo.", "Um toque à direita e o marcador passa para 30–15. O ponto no desenho indica de onde Ines vai servir."],
+    ["Toca no lado de quem ganhou o ponto.", "Sam e Alex estão a ganhar por 30–0. A bola branca está junto a Ines. A marca no canto inferior direito da pontuação indica que serve do lado direito."],
+    ["Agora serve do lado esquerdo.", "Um toque à direita e o marcador passa para 30–15. A marca passa para a esquerda. A bola continua junto a Ines."],
     ["Enganaste-te? Desliza.", "Desliza para a direita para anular o último ponto da dupla da direita. O marcador e a posição de serviço voltam ao estado anterior."],
     ["Ponto de jogo.", "Sam e Alex ganham o ponto. Com um toque à esquerda, passam para 40–0."],
-    ["É a vez de Alex servir.", "Sam e Alex ganham o jogo e passam para 5–3. O Tondelo muda o serviço e o jogo seguinte começa a 0–0."]
+    ["É a vez de Alex servir.", "Sam e Alex estão a ganhar por 5–3. Os nomes ficam no mesmo sítio. A bola passa para Alex e a marca indica que serve do lado direito."]
   ]
 }
 </script>

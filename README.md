@@ -4,7 +4,9 @@ Open `index.html`, `de/index.html`, `es/index.html` or `pt/index.html` locally. 
 
 ## Test the demo
 
-Run `node --test` to check scoring, language links and the localized demo copy. The preview starts three rallies after the release capture at 30–40 in the second set, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
+Run `node --test` to check scoring, language links and the localized demo copy. The preview starts at 30–40 in the second set, three rallies after the 30–0 release capture, so either tap demonstrates deuce or a game. The Apple Watch and iPhone views share a rally log until the set ends. The walkthrough has its own log. Check changes against ScoringKit in `florezflow/tondelo`.
+
+Use the app’s mid-match fixture for comparison. Sam and Alex won the first set 6–4 and lead 4–3 in the second. Sam served first, so Ines serves now, followed by Alex, Jo and Sam. The names stay in lineup order. Check the white ball and the single bracket on both sides, then the two shorter brackets at Golden point and Star point. After scoring, the bracket button next to Undo moves only the opponents’ brackets on Apple Watch. The demo plays as Alex. Only a win for Sam and Alex ends the match and triggers the bounce, which is skipped with reduced motion.
 
 With Playwright and its WebKit and Chromium browsers installed, run `node tests/touch.cjs` to check taps, swipes, keyboard scoring, team colours, language switching and the translated walkthrough. Touch browsers can keep a button hovered after a tap. Check the colours at advantage and again after the game.
 

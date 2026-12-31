@@ -5,6 +5,68 @@ const { resolve } = require('node:path');
 const { webkit, chromium } = require('playwright');
 
 for (const engine of [webkit, chromium]) {
+  test(engine.name() + ' keeps the ball by the server and raises only opposing watch brackets', async t => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
+    const watch = page.locator('.watch');
+    const phone = page.locator('.play .phone');
+    const placement = page.locator('[data-opponents]');
+    async function check(server, sides, raised = false) {
+      for (const board of [watch, phone]) {
+        assert.deepEqual((await board.locator('.player').allTextContents()).map(name => name.trim()),
+          ['Sam', 'Alex', 'Ines', 'Jo']);
+        assert.equal(await board.locator('.ball:visible').count(), server ? 1 : 0);
+        if (server) assert.equal((await board.locator('.server:has(.ball:visible)').textContent()).trim(), server);
+        const marks = await board.locator('.bracket:visible').evaluateAll(elements => elements.map(el => {
+          const path = [...el.children].filter(p => getComputedStyle(p).display !== 'none');
+          const points = el.parentElement.querySelector('.points');
+          return {
+            side: el.classList[1],
+            high: el.offsetTop < 0 || parseFloat(getComputedStyle(el).top) < 0,
+            colour: getComputedStyle(el).color === getComputedStyle(points).color,
+            paths: path.map(p => p.getTotalLength())
+          };
+        }));
+        assert.deepEqual(marks.map(mark => mark.side), sides);
+        for (const mark of marks) {
+          assert.equal(mark.high, raised && board === watch);
+          assert.ok(mark.colour);
+          assert.deepEqual(mark.paths, [sides.length === 2 ? 106 : 144]);
+        }
+      }
+    }
+    const left = watch.locator('.half').first();
+    await check('Ines', ['left']);
+    await left.click();
+    await check('Ines', ['right']);
+    assert.equal(await placement.getAttribute('aria-pressed'), 'false');
+    await placement.click();
+    await check('Ines', ['right'], true);
+    await left.click();
+    await check('Ines', ['left'], true);
+    await left.click();
+    await check('Alex', ['right']);
+    for (let i = 0; i < 4; i++) await left.click();
+    await check(null, []);
+    assert.equal(await page.locator('.celebrate').count(), 0);
+    for (const rule of ['golden', 'star']) {
+      await page.selectOption('#rule', rule);
+      await left.click();
+      if (rule === 'star') {
+        for (let i = 0; i < 2; i++) {
+          await left.click();
+          await watch.locator('.half').last().click();
+        }
+      }
+      await check('Ines', ['left', 'right'], true);
+      await placement.click();
+      await check('Ines', ['left', 'right']);
+      await placement.click();
+    }
+  });
+
   test(engine.name() + ' keeps the two scoreboards in sync through taps and swipes', async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());

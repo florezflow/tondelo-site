@@ -57,4 +57,20 @@ for (const lang of languages) {
     assert.equal(labels.steps.length, 5);
     for (const [title, caption] of labels.steps) assert.ok(title.trim() && caption.trim());
   });
+
+  test(lang + ' demo and help use the app’s courtside controls', () => {
+    const home = read(page(lang, 'index.html'));
+    const support = read(page(lang, 'support.html'));
+    const [choose, here, placement, both, swap] = {
+      en: ['Choose server', 'Choose here', 'Opponents’ bracket at top', 'Set both servers now', 'Swap scoreboard sides'],
+      de: ['Aufschläger wählen', 'Hier wählen', 'Aufschlagmarkierung der Gegner oben', 'Beide Aufschläger jetzt wählen', 'Seiten der Anzeige tauschen'],
+      es: ['Elegir sacador', 'Elegir aquí', 'Marca de saque rival arriba', 'Elegir a los dos sacadores ahora', 'Intercambiar lados del marcador'],
+      pt: ['Escolher servidor', 'Escolher aqui', 'Marca de serviço dos adversários em cima', 'Escolher já os dois servidores', 'Trocar os lados do marcador']
+    }[lang];
+    for (const label of [choose, here, placement]) assert.ok(home.includes(label), label);
+    for (const label of [choose, here, placement, both, swap]) assert.ok(support.includes(label), label);
+    const toggle = home.match(/<button [^>]*data-opponents[^>]*>/)[0];
+    assert.ok(toggle.includes('aria-label="' + placement + ' · Ines &amp; Jo"'));
+    assert.match(toggle, /aria-pressed="false"/);
+  });
 }

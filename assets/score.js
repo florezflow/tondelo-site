@@ -29,13 +29,12 @@ function scoreSet(rallies, rule) {
   const deuce = Math.min(...points);
   const breaker = tieBreak();
   const choice = !breaker && deuce === decidingAt && winner === null;
-  const rotation = ['Ines', 'Alex', 'Jo', 'Sam'];
-  const turn = games[0] + games[1] - 7 + (breaker ? Math.ceil(total / 2) : 0);
-  const serving = (turn + 1) % 2;
-  const players = [0, 1].map(team => {
-    const next = turn + (team === serving ? 0 : 1);
-    return [rotation[(next + 2) % 4], rotation[next % 4]];
-  });
+  // Match the release fixture. Sam served first, then Ines, Alex and Jo.
+  // The ten games in set one count towards the rotation in set two.
+  const players = [['Sam', 'Alex'], ['Ines', 'Jo']];
+  const turn = 10 + games[0] + games[1] + (breaker ? Math.ceil(total / 2) : 0);
+  const serving = winner === null ? turn % 2 : null;
+  const server = winner === null ? Math.floor(turn / 2) % 2 : null;
   const display = points.map((n, team) => {
     if (winner !== null) return String(games[team]);
     if (breaker) return String(n);
@@ -43,8 +42,10 @@ function scoreSet(rallies, rule) {
     return ['0', '15', '30', '40'][Math.min(n, 3)];
   });
   return {
-    games, display, winner, players, serving, consumed,
-    side: choice ? 'choice' : total % 2 ? 'left' : 'right',
+    games, display, winner, players, serving, server, consumed,
+    // Only Sam and Alex can finish the match in this set.
+    matchWinner: winner === 0 ? 0 : null,
+    side: winner !== null ? null : choice ? 'choice' : total % 2 ? 'left' : 'right',
     status: winner !== null ? 'end' : breaker ? 'breaker' : choice ? rule
       : rule === 'star' && deuce >= 3 ? 'adv' + (deuce - 2) : 'set'
   };
