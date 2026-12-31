@@ -69,7 +69,7 @@
         <div class="photo">
           <img class="court" src="assets/courtside.webp" width="1254" height="1254" alt="" fetchpriority="high">
           <div class="watch board">
-            <img src="assets/watch-en.png" width="422" height="514" alt="Tondelo on Apple Watch. Sam and Alex lead 4–3 in the second set and 30–0 in the game.">
+            <img src="assets/watch-en.png" width="422" height="514" alt="Sam and Alex lead 4–3 and 30–0 in set two on Apple Watch. The white ball is beside Ines. She serves from the right.">
           </div>
         </div>
         <div class="hint js">
@@ -78,6 +78,7 @@
         </div>
         <div class="mini js" hidden>
           <button type="button" data-undo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Undo</button>
+          <button type="button" data-opponents aria-label="Opponents’ bracket at top · Ines &amp; Jo" title="Opponents’ bracket at top · Ines &amp; Jo" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M3 13v7h7m11-7v7h-7"/></svg></button>
           <button type="button" data-reset aria-label="Reset"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg></button>
         </div>
       </div>
@@ -93,7 +94,7 @@
     <div>
       <p class="label">Scoreboard</p>
       <h2>Play out the set.</h2>
-      <p class="js">Tap the pair that won the rally. Swipe towards either pair to take back their last point. The little court shows where to serve.</p>
+      <p class="js">Tap the pair that won the rally. Swipe towards either pair to take back their last point. The white ball marks the server. The coloured bracket shows which side to serve from. Two short brackets mean the receivers choose.</p>
       <noscript><p>Tap either half in the app to score. Swipe towards a team to take back its last point. Enable JavaScript to try it here.</p></noscript>
       <div class="settings js">
         <label for="rule">Deuce rule</label>
@@ -119,7 +120,7 @@
     </div>
     <div class="play">
       <div class="phone board">
-        <img src="assets/score-en.png" width="2868" height="1320" loading="lazy" alt="The iPhone scoreboard shows Sam and Alex leading 4–3 in the second set, 30–0 in the game. Ines serves next.">
+        <img src="assets/score-en.png" width="2868" height="1320" loading="lazy" alt="On iPhone, Sam and Alex lead 4–3 and 30–0 in set two. The lower right bracket shows Ines serves from the right.">
       </div>
       <div class="controls js">
         <button type="button" data-undo><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Undo point</button>
@@ -134,7 +135,7 @@
       <h2>On and off court.</h2>
       <details name="feature" open>
         <summary>Start a match</summary>
-        <p>Choose Quick match on either device to play by team colour. For a Regular match, choose four players on iPhone. Set the first server now or decide on court.</p>
+        <p>For a Regular match, pick four players on iPhone and tap “Start match”. Leave the phone at courtside. Play for serve, then tap “Choose server” on Apple Watch or “Choose here” on iPhone and pick a name. After game one, choose who serves for the other pair. For a Quick match, play by team colour on either device.</p>
         <div class="capture"><img class="small" src="assets/quick-en.png" width="422" height="514" loading="lazy" alt="Quick match on Apple Watch with Star point and a full third set selected."></div>
       </details>
       <details name="feature">
@@ -149,8 +150,8 @@
       </details>
       <details name="feature">
         <summary>See your form</summary>
-        <p>History shows your win rate and last five results for matches linked to you. Open a player’s profile to see how often you win together and against each other.</p>
-        <div class="capture"><img class="tall" src="assets/history-en.png" width="1320" height="2868" loading="lazy" alt="History on iPhone showing two wins in three matches and the set scores."></div>
+        <p>History shows your win rate and last five results. Each match shows the date and duration above two rows of set scores, one for each pair. In People, check each player’s match count and last match date.</p>
+        <div class="capture"><img class="tall" src="assets/history-en.png" width="1320" height="2868" loading="lazy" alt="History on iPhone with the win rate, recent results and a row of set scores for each pair."></div>
       </details>
     </div>
     <div class="capture fallback" aria-hidden="true"><img class="small" src="assets/watch-en.png" width="422" height="514" loading="lazy" alt=""></div>
@@ -163,6 +164,8 @@
     </div>
     <div>
       <details><summary>Do I need an Apple Watch?</summary><p>You can play a whole match on iPhone alone. With Apple Watch, you can leave your iPhone at courtside for everyone to see. Keep Tondelo open on your connected iPhone to see the score update live.</p></details>
+      <details><summary>When do we choose the second server?</summary><p>After the first game, at 1–0 or 0–1, Tondelo asks who serves for the other pair. It asks once and keeps the rotation across sets. Already know both servers? Set them under ••• in Match options before you start.</p></details>
+      <details><summary>Can I move the opponents’ bracket?</summary><p>On iPhone, go to Settings → Apple Watch and turn on “Opponents’ bracket at top”. It’s off by default. Only your opponents’ bracket moves up on your Apple Watch. Left and right stay the same. Your bracket stays at the bottom. Both brackets stay at the bottom on iPhone or if your player profile isn’t linked to either pair.</p></details>
       <details><summary>Can I score offline?</summary><p>Yes. Start a Quick match on Apple Watch even when your iPhone is out of range. You can also start new rounds of a tournament that has already synced. Your results sync when the devices reconnect.</p></details>
       <details><summary>Which rules can I choose?</summary><p>In Settings → Match defaults, save a format and deuce rule for each mode. Regular and Quick matches start with Star point and best of three. Tournaments start with Golden point and one set. You can also choose Advantage or a super tie-break to 10 in place of a third set.</p></details>
       <details><summary>How do I correct a point?</summary><p>Swipe towards the team whose last point you want to take back. Swipe left for the team on the left, right for the team on the right. The other team keeps its points.</p></details>
@@ -203,11 +206,11 @@
   "play": "Play",
   "pause": "Pause",
   "steps": [
-    ["Tap the winning pair.", "Sam and Alex lead 30–0. Ines serves from the right. Watch what happens when her team wins a rally."],
-    ["The serve moves left.", "One tap on the right makes it 30–15. The dot moves with Ines to her next serving position."],
+    ["Tap the winning pair.", "Sam and Alex lead 30–0. The white ball is beside Ines. The bracket at the bottom right of her score means she serves from the right."],
+    ["The serve moves left.", "One tap on the right makes it 30–15. The bracket moves to the left. The ball stays beside Ines."],
     ["Wrong point? Swipe.", "Swipe right to take back the right pair’s last point. The score and the serve go back together."],
     ["Game point.", "Sam and Alex win the rally. One tap on the left brings them to 40–0."],
-    ["Alex serves next.", "Sam and Alex take the game and lead 5–3. Tondelo changes the server and starts the next game at 0–0."]
+    ["Alex serves next.", "Sam and Alex lead 5–3. The names stay put. The ball moves to Alex and the bracket marks a serve from the right."]
   ]
 }
 </script>

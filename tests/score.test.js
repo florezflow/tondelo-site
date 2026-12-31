@@ -6,15 +6,46 @@ function score(sequence, rule = 'star') {
   return scoreSet([...sequence].map(rally => rally === 'L' ? 0 : 1), rule);
 }
 
+function server(state) {
+  return state.players[state.serving][state.server];
+}
+
 test('the release capture and the interactive preview share the same server', () => {
   const start = score('LL');
   assert.deepEqual(start.games, [4, 3]);
   assert.deepEqual(start.display, ['30', '0']);
-  assert.deepEqual(start.players, [['Sam', 'Alex'], ['Jo', 'Ines']]);
+  assert.deepEqual(start.players, [['Sam', 'Alex'], ['Ines', 'Jo']]);
   assert.equal(start.serving, 1);
+  assert.equal(server(start), 'Ines');
   assert.equal(start.side, 'right');
+  assert.equal(server(score('LLRRR')), 'Ines');
   assert.equal(score('LLRRR').side, 'left');
-  assert.deepEqual(score('LLLL').players, [['Sam', 'Alex'], ['Ines', 'Jo']]);
+});
+
+test('names stay in lineup order as the ball moves between players and sides', () => {
+  const sequence = 'LLLLRRRRRRRRLLLLRRRR';
+  const rotation = ['Ines', 'Alex', 'Jo', 'Sam', 'Ines'];
+  for (let n = 0; n < sequence.length; n++) {
+    const state = score(sequence.slice(0, n));
+    assert.deepEqual(state.players, [['Sam', 'Alex'], ['Ines', 'Jo']]);
+    assert.equal(server(state), rotation[Math.floor(n / 4)]);
+    assert.equal(state.side, n % 2 ? 'left' : 'right');
+  }
+  // Swiping back over the game restores the previous server.
+  assert.equal(server(score('LLLL')), 'Alex');
+  assert.equal(server(score('LLL')), 'Ines');
+});
+
+test('both deciding rules keep the server while the receivers pick', () => {
+  for (const [rule, rallies] of [['golden', 'LLRRRL'], ['star', 'LLRRRLRLLR']]) {
+    for (const [prefix, name] of [['', 'Ines'], ['LLLL', 'Alex']]) {
+      const state = score(prefix + rallies, rule);
+      assert.equal(state.status, rule);
+      assert.equal(state.side, 'choice');
+      assert.equal(server(state), name);
+      assert.equal(score(prefix + rallies.slice(0, -1), rule).side, 'left');
+    }
+  }
 });
 
 test('a correction can undo a game or finish the set earlier', () => {
@@ -53,6 +84,18 @@ test('end on a completed set, including 7–5', () => {
   assert.deepEqual(score(fiveAll + 'L'.repeat(8)).games, [7, 5]);
 });
 
+test('only a straight-sets win ends the match, and neither result has a service cue', () => {
+  const win = score('L'.repeat(8));
+  const level = score('R'.repeat(12));
+  assert.equal(win.matchWinner, 0);
+  assert.equal(level.matchWinner, null);
+  for (const finished of [win, level]) {
+    assert.equal(finished.serving, null);
+    assert.equal(finished.server, null);
+    assert.equal(finished.side, null);
+  }
+});
+
 test('tie-break rotates after one point then every two, and requires a two-point lead', () => {
   const sixAll = 'LLLLRRRRRRRRLLLLRRRR';
   const breaker = points => score(sixAll + points);
@@ -60,7 +103,8 @@ test('tie-break rotates after one point then every two, and requires a two-point
   assert.equal(breaker('LLL').side, 'left');
   const servers = Array.from({length: 8}, (_, n) => {
     const state = breaker('LRLRLRLR'.slice(0, n));
-    return state.players[state.serving][1];
+    assert.deepEqual(state.players, [['Sam', 'Alex'], ['Ines', 'Jo']]);
+    return server(state);
   });
   assert.deepEqual(servers, ['Alex', 'Jo', 'Jo', 'Sam', 'Sam', 'Ines', 'Ines', 'Alex']);
   assert.equal(breaker('R'.repeat(7)).winner, 1);

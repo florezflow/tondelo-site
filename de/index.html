@@ -69,7 +69,7 @@
         <div class="photo">
           <img class="court" src="../assets/courtside.webp" width="1254" height="1254" alt="" fetchpriority="high">
           <div class="watch board">
-            <img src="../assets/watch-de.png" width="422" height="514" alt="Tondelo auf der Apple Watch. Sam und Alex führen 4 zu 3 im zweiten Satz und 30 zu 0 im Spiel.">
+            <img src="../assets/watch-de.png" width="422" height="514" alt="Sam und Alex führen im zweiten Satz 4 zu 3 und im Spiel 30 zu 0. Auf der Apple Watch steht der weisse Ball neben Ines. Sie schlägt von rechts auf.">
           </div>
         </div>
         <div class="hint js">
@@ -78,6 +78,7 @@
         </div>
         <div class="mini js" hidden>
           <button type="button" data-undo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Zurück</button>
+          <button type="button" data-opponents aria-label="Aufschlagmarkierung der Gegner oben · Ines &amp; Jo" title="Aufschlagmarkierung der Gegner oben · Ines &amp; Jo" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M3 13v7h7m11-7v7h-7"/></svg></button>
           <button type="button" data-reset aria-label="Neustart"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/></svg></button>
         </div>
       </div>
@@ -93,7 +94,7 @@
     <div>
       <p class="label">Spielstand</p>
       <h2>Spiel den Satz zu Ende.</h2>
-      <p class="js">Tippe auf das Team, das den Ballwechsel gewonnen hat. Wische zu einem Team, um seinen letzten Punkt zurückzunehmen. Die Platzskizze zeigt, wohin du aufschlägst.</p>
+      <p class="js">Tippe auf das Team, das den Ballwechsel gewonnen hat. Wische zu einem Team, um seinen letzten Punkt zurückzunehmen. Der weisse Ball zeigt, wer aufschlägt. Der farbige Winkel zeigt, von welcher Seite. Bei zwei kurzen Winkeln wählt das Rückschlagteam.</p>
       <noscript><p>Tippe in der App auf eine Hälfte, um einen Punkt zu zählen. Wische zu einem Team, um seinen letzten Punkt zurückzunehmen. Aktiviere JavaScript, um es hier zu testen.</p></noscript>
       <div class="settings js">
         <label for="rule">Einstandsregel</label>
@@ -119,7 +120,7 @@
     </div>
     <div class="play">
       <div class="phone board">
-        <img src="../assets/score-de.png" width="2868" height="1320" loading="lazy" alt="Sam und Alex führen im zweiten Satz 4 zu 3. Im aktuellen Spiel steht es 30 zu 0. Ines schlägt als Nächste auf.">
+        <img src="../assets/score-de.png" width="2868" height="1320" loading="lazy" alt="Sam und Alex führen im zweiten Satz 4 zu 3 und im Spiel 30 zu 0. Der Winkel unten rechts auf dem iPhone zeigt, dass Ines von rechts aufschlägt.">
       </div>
       <div class="controls js">
         <button type="button" data-undo><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a6 6 0 0 1 0 12H9M9 3 3 9l6 6"/></svg>Punkt zurück</button>
@@ -134,7 +135,7 @@
       <h2>Auf und neben dem Platz.</h2>
       <details name="feature" open>
         <summary>Ein Match starten</summary>
-        <p>Beim Schnellspiel zählst du auf beiden Geräten nach Teamfarbe. Für ein reguläres Match wählst du auf dem iPhone vier Spieler. Legt den ersten Aufschlag gleich oder erst auf dem Platz fest.</p>
+        <p>Für ein reguläres Match wählst du auf dem iPhone vier Spieler und tippst auf «Match starten». Lass das iPhone am Spielfeldrand stehen. Spielt um den Aufschlag. Tippe auf der Apple Watch auf «Aufschläger wählen» oder auf dem iPhone auf «Hier wählen» und dann auf einen Namen. Nach dem ersten Spiel wählst du, wer für das andere Team aufschlägt. Beim Schnellspiel zählst du auf beiden Geräten nach Teamfarbe.</p>
         <div class="capture"><img class="small" src="../assets/quick-de.png" width="422" height="514" loading="lazy" alt="Schnellspiel auf der Apple Watch mit Star Point und ganzem dritten Satz."></div>
       </details>
       <details name="feature">
@@ -149,8 +150,8 @@
       </details>
       <details name="feature">
         <summary>Deine Bilanz</summary>
-        <p>Für Matches, die mit deinem Namen verknüpft sind, zeigt der Verlauf deine Siegquote und die letzten fünf Resultate. Im Spielerprofil siehst du, wie oft ihr miteinander und gegeneinander gewinnt.</p>
-        <div class="capture"><img class="tall" src="../assets/history-de.png" width="1320" height="2868" loading="lazy" alt="Verlauf auf dem iPhone mit zwei Siegen aus drei Matches und den Satzergebnissen."></div>
+        <p>Im Verlauf siehst du deine Siegquote und die letzten fünf Resultate. Unter Datum und Dauer steht der Satzstand für jedes Team in einer eigenen Zeile. Unter «Personen» siehst du, wie viele Matches jemand gespielt hat und wann das letzte war.</p>
+        <div class="capture"><img class="tall" src="../assets/history-de.png" width="1320" height="2868" loading="lazy" alt="Verlauf auf dem iPhone mit Siegquote, letzten Resultaten und den Satzergebnissen beider Teams."></div>
       </details>
     </div>
     <div class="capture fallback" aria-hidden="true"><img class="small" src="../assets/watch-de.png" width="422" height="514" loading="lazy" alt=""></div>
@@ -163,6 +164,8 @@
     </div>
     <div>
       <details><summary>Brauche ich eine Apple Watch?</summary><p>Du kannst das ganze Match auf dem iPhone zählen. Mit der Apple Watch kannst du dein iPhone für alle sichtbar am Spielfeldrand aufstellen. Lass Tondelo auf dem verbundenen iPhone offen, damit alle den Spielstand live sehen.</p></details>
+      <details><summary>Wann wählen wir den zweiten Aufschläger?</summary><p>Nach dem ersten Spiel, beim Stand von 1:0 oder 0:1, fragt Tondelo einmal, wer für das andere Team aufschlägt. Die Reihenfolge bleibt auch in den nächsten Sätzen gleich. Unter ••• (Matchoptionen) kannst du beide schon vor dem Start wählen.</p></details>
+      <details><summary>Kann ich den Winkel des gegnerischen Teams verschieben?</summary><p>Öffne auf dem iPhone «Einstellungen» → «Apple Watch» und aktiviere «Aufschlagmarkierung der Gegner oben». Die Option ist standardmässig aus. Ist dein Profil mit einem Team verknüpft, wandert der Winkel des anderen Teams nur auf deiner Apple Watch nach oben. Links und rechts bleiben gleich. Für dein Team, auf dem iPhone und bei Matches ohne Verknüpfung mit dir bleiben die Winkel unten.</p></details>
       <details><summary>Kann ich offline zählen?</summary><p>Ja. Du kannst ein Schnellspiel auf der Apple Watch starten, auch wenn dein iPhone ausser Reichweite ist. Bei einem bereits synchronisierten Turnier kannst du auch neue Runden starten. Die Geräte gleichen die Resultate ab, sobald sie wieder verbunden sind.</p></details>
       <details><summary>Welche Regeln kann ich wählen?</summary><p>Unter «Einstellungen» → «Matchregeln» speicherst du Format und Einstandsregel pro Modus. Reguläre Matches und Schnellspiele starten mit Star Point und Best of 3, Turniere mit Golden Point und einem Satz. Du kannst auch mit Vorteil spielen oder den dritten Satz durch einen Super-Tie-break bis 10 ersetzen.</p></details>
       <details><summary>Wie korrigiere ich einen Punkt?</summary><p>Wische zum Team, dessen letzten Punkt du zurücknehmen möchtest. Nach links fürs linke Team, nach rechts fürs rechte. Die Punkte des anderen Teams bleiben stehen.</p></details>
@@ -203,11 +206,11 @@
   "play": "Abspielen",
   "pause": "Pause",
   "steps": [
-    ["Tippe aufs Siegerteam.", "Sam und Alex führen 30 : 0. Ines schlägt von rechts auf. Schau, was beim nächsten Punkt für ihr Team passiert."],
-    ["Jetzt von links.", "Ein Tipp rechts und es steht 30 : 15. Der Punkt zeigt, von wo Ines jetzt aufschlägt."],
+    ["Tippe aufs Siegerteam.", "Sam und Alex führen 30 zu 0. Der weisse Ball steht neben Ines. Der Winkel unten rechts an der Punktzahl zeigt, dass sie von rechts aufschlägt."],
+    ["Jetzt von links.", "Ein Tipp rechts und es steht 30 zu 15. Der Winkel wechselt nach links. Der Ball bleibt bei Ines."],
     ["Falscher Punkt? Wischen.", "Wische nach rechts, um den letzten Punkt des rechten Teams zurückzunehmen. Auch der Aufschlag stimmt wieder."],
     ["Spielball.", "Sam und Alex gewinnen den Ballwechsel. Ein Tipp links bringt sie auf 40 : 0."],
-    ["Jetzt schlägt Alex auf.", "Sam und Alex gewinnen das Spiel und führen 5 : 3. Tondelo wechselt den Aufschlag und beginnt das nächste Spiel bei 0 : 0."]
+    ["Jetzt schlägt Alex auf.", "Sam und Alex führen 5 zu 3. Die Namen bleiben am selben Platz. Der Ball wechselt zu Alex. Der Winkel zeigt den Aufschlag von rechts."]
   ]
 }
 </script>

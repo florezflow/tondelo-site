@@ -4,43 +4,54 @@
   const labels = JSON.parse(document.querySelector('#demo-text').textContent);
   labels.breaker = 'Tie-break';
   for (const option of rule.options) labels[option.value] = option.text;
-  const pairs = ['Sam & Alex', 'Ines & Jo'];
+  const { players } = scoreSet([], 'star');
+  const pairs = players.map(pair => pair.join(' & '));
   const watch = document.querySelector('.watch');
   const phone = document.querySelector('.play .phone');
   const boards = [watch, phone];
+  const placement = document.querySelector('[data-opponents]');
   // Three rallies after the 30–0 still. One tap now reaches deuce or a game.
   const initial = [0, 0, 1, 1, 1];
   let rallies = initial.slice();
   let score;
-  const half = `
+  const seams = `<circle r="11.6" fill="white"/>
+    <path d="M-9.6-6.4Q.5-2-3.2 11M3.2-11Q-.5 2 9.6 6.4" fill="none" stroke="black" stroke-width="1.9" transform="rotate(90)"/>`;
+  const bracket = side => `<svg class="bracket ${side}" aria-hidden="true" viewBox="0 0 100 100"
+      stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 14V86H86" stroke-width="28"/>
+      <path d="M13 34V87H66" stroke-width="26"/>
+    </svg>`;
+  const half = pair => `
     <span class="previous"></span><span class="games"></span>
-    <span class="points"></span>
+    <span class="tally"><span class="points"></span>${bracket('left')}${bracket('right')}</span>
     <span class="lineup">
-      <svg class="serve" aria-hidden="true" viewBox="0 0 28 48" fill="none" stroke="white" stroke-width="2">
-        <rect x="1" y="1" width="26" height="46" rx="2"/>
-        <path d="M1 24h26"/><path d="M1 11h26M1 37h26M14 11v26" opacity=".55" stroke-width="1.5"/>
-        <g><path d="M14 24h13v13H14z" fill="white" opacity=".2"/>
-          <circle cx="20" cy="42" r="2" fill="white"/>
-          <path d="M20 42 8 16"/><path d="m7 13 6 5-6 3z" fill="white"/>
-        </g>
-      </svg>
-      <span><span class="partner"></span><strong></strong></span>
+      ${pair.map(name => `<span class="player"><svg class="ball" aria-hidden="true" viewBox="-12 -12 24 24">${seams}</svg>${name}</span>`).join('')}
     </span>`;
 
   function build(board, live) {
     const tag = live ? 'button' : 'div';
     board.innerHTML = `<span class="clock" aria-hidden="true">16:34</span>
       <span class="status"></span><span class="pages" aria-hidden="true"></span>
-      <${tag} class="half">${half}</${tag}><${tag} class="half">${half}</${tag}>`;
+      ${players.map(pair => `<${tag} class="half">${half(pair)}</${tag}>`).join('')}
+      <svg class="finish-ball" aria-hidden="true" viewBox="-12 -12 24 24">
+        <g class="seams">${seams}</g>
+        <g class="face" fill="black">
+          <circle r="11.6" fill="white"/><circle cx="-4" cy="-2" r="1.4"/>
+          <circle class="eye" cx="4" cy="-2" r="1.4"/>
+          <path d="M-4 3Q0 7 5 2" fill="none" stroke="black" stroke-linecap="round" stroke-width="1.7"/>
+        </g>
+      </svg>`;
     board.setAttribute('role', 'group');
     if (live) board.setAttribute('aria-describedby', 'announcement');
     board.setAttribute('aria-label', (board === watch ? 'Apple Watch' : 'iPhone') + ' · ' + labels.scoreboard);
   }
 
   function render(board, state, highlight) {
-    const { games, display, players, serving, side, status, winner } = state;
+    const { games, display, serving, server, side, status, winner } = state;
     board.dataset.status = status;
-    board.dataset.side = side;
+    if (side) board.dataset.side = side;
+    else delete board.dataset.side;
+    board.classList.remove('celebrate');
     board.querySelector('.status').textContent = winner === null ? labels[status] : labels.restart;
     board.querySelectorAll('.half').forEach((el, i) => {
       const active = serving === i && winner === null;
@@ -53,8 +64,9 @@
       points.textContent = display[i];
       points.classList.toggle('ad', display[i] === 'AD');
       points.classList.toggle('long', display[i].length > 2);
-      el.querySelector('.partner').textContent = players[i][0];
-      el.querySelector('strong').textContent = players[i][1];
+      el.querySelectorAll('.player').forEach((player, slot) => {
+        player.classList.toggle('server', active && slot === server);
+      });
       if (el.tagName === 'BUTTON') {
         el.setAttribute('aria-label', winner === null ? `${labels.point} ${pairs[i]}, ${display[i]}` : labels.again);
       }
@@ -68,23 +80,32 @@
     });
   }
 
-  function update(highlight) {
+  function update(highlight, scored = false) {
+    const previous = score;
     score = scoreSet(rallies, rule.value);
     // A correction can make an earlier rally the set point.
     rallies.length = score.consumed;
-    boards.forEach(board => render(board, score, highlight));
+    boards.forEach(board => {
+      render(board, score, highlight);
+      if (scored && score.matchWinner !== null && !motion.matches) {
+        const ball = board.querySelector('.finish-ball');
+        ball.style.setProperty('--start-x', (board === watch ? 7 : 8.4) + previous.serving * 50 + 'cqw');
+        ball.style.setProperty('--slot', previous.server);
+        board.classList.add('celebrate');
+      }
+    });
     document.querySelectorAll('[data-undo]').forEach(btn => { btn.disabled = !rallies.length; });
     document.querySelectorAll('.corrections').forEach(group => {
       group.querySelectorAll('button').forEach((button, team) => {
         button.setAttribute('aria-disabled', !rallies.includes(team));
       });
     });
-    document.querySelector('.hint').hidden = highlight !== undefined;
-    document.querySelector('.mini').hidden = highlight === undefined;
-    const { games, display, players, serving, side, status, winner } = score;
-    const service = labels[side].replace('{name}', players[serving][1]);
+    const showControls = highlight !== undefined || placement.getAttribute('aria-pressed') === 'true';
+    document.querySelector('.hint').hidden = showControls;
+    document.querySelector('.mini').hidden = !showControls;
+    const { games, display, serving, server, side, status, winner } = score;
     document.querySelector('#announcement').textContent = winner === null
-      ? [labels[status], games.join(' – '), display.join(' – '), service].join('. ')
+      ? [labels[status], games.join(' – '), display.join(' – '), labels[side].replace('{name}', players[serving][server])].join('. ')
       : [pairs[winner], labels.end, games.join(' – '), labels.replayHint].join('. ');
   }
 
@@ -103,7 +124,7 @@
   function award(team) {
     if (score.winner !== null) return reset();
     rallies.push(team);
-    update(team);
+    update(team, true);
   }
 
   for (const board of boards) {
@@ -147,6 +168,12 @@
   }
   document.querySelectorAll('[data-undo]').forEach(btn => btn.onclick = () => undo());
   document.querySelectorAll('[data-reset]').forEach(btn => btn.onclick = reset);
+  // The demo plays as Alex. Only the opposing pair on this watch can move up.
+  placement.onclick = () => {
+    const raised = placement.getAttribute('aria-pressed') !== 'true';
+    placement.setAttribute('aria-pressed', raised);
+    watch.querySelectorAll('.half')[1].classList.toggle('upper', raised);
+  };
   rule.onchange = () => {
     document.querySelectorAll('[data-rule]').forEach(p => { p.hidden = p.dataset.rule !== rule.value; });
     reset();

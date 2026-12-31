@@ -56,6 +56,8 @@ h1:is(:lang(de), :lang(es), :lang(pt)) { font-size: clamp(2.75rem, 5.55vw, 5rem)
 .mini { left: 3%; bottom: 8%; background: #090b10e6; border-radius: 30px; border: 1px solid #ffffff42; font-size: .86rem }
 .mini button { gap: 7px; padding: 0 14px; min-height: 44px }
 .mini button + button { border-left: 1px solid #ffffff38 }
+.mini [aria-pressed="true"] { color: var(--accent) }
+.mini [aria-pressed="true"] svg { transform: scaleY(-1) }
 .benefits { border-block: 1px solid var(--line); background: #101114 }
 .benefits ul {
   display: grid; grid-template-columns: repeat(4, 1fr); list-style: none;
@@ -170,22 +172,30 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 .previous { opacity: .72; font-size: 4.2cqw; top: 4% }
 .half:first-of-type .previous { left: 14% }
 .half:last-of-type .previous { right: 14% }
-.points { font-size: 26cqw; letter-spacing: 0; margin-top: -10% }
-.points.long { font-size: 21cqw }
-.lineup { position: absolute; top: 73%; width: 75%; left: 12.5%; display: flex; align-items: center; text-align: left; font-size: 5cqw; line-height: 1.08; font-weight: 500; gap: .36em; color: color-mix(in srgb, var(--team) 25%, #c4c4c4) }
-.lineup strong { display: block; font-weight: inherit }
-.serving strong { font-weight: 750; color: color-mix(in srgb, var(--team) 58%, #f5f5f5) }
-.serve { visibility: hidden; width: 1.17em }
-.serving .serve { visibility: visible }
-[data-side="left"] .serve { transform: scaleX(-1) }
-[data-side="choice"] .serve rect { stroke-dasharray: 4 3 }
-[data-side="choice"] .serve g, .phone .clock, [data-status="end"] .games, [data-status="end"] .previous { display: none }
+.tally {
+  position: absolute; top: 39%; transform: translateY(-50%); line-height: .76;
+  --arm: 8.2cqw; --outside: 4.65cqw; --drop: 4.4cqw;
+}
+.points { display: block; font-size: 26cqw }
+.points.long { font-size: 19cqw }
+.bracket { position: absolute; width: var(--arm); height: var(--arm); bottom: calc(-1 * var(--drop)); display: none }
+.bracket.left { left: calc(-1 * var(--outside)) }
+.bracket.right { right: calc(-1 * var(--outside)); transform: scaleX(-1) }
+[data-side="left"] .serving .left, [data-side="right"] .serving .right,
+[data-side="choice"] .serving .bracket { display: block }
+[data-side="choice"] .bracket path:first-child, .board:not([data-side="choice"]) .bracket path:last-child { display: none }
+.lineup { position: absolute; top: 73%; left: 24%; text-align: left; font-size: 5cqw; line-height: 1.08; font-weight: 500; color: color-mix(in srgb, var(--team) 25%, #c4c4c4) }
+.player { display: block; position: relative }
+.server { font-weight: 800; color: color-mix(in srgb, var(--team) 58%, #f5f5f5) }
+.ball { display: none; position: absolute; width: .84em; right: calc(100% + .3em); top: 50%; transform: translateY(-50%) }
+.server .ball { display: block }
+.phone .clock, [data-status="end"] .games, [data-status="end"] .previous { display: none }
 .board[data-status="end"] .won { background: var(--team); color: #000 }
 .won .lineup { color: black }
 .board[data-status="end"] .status { outline: 1px solid #000 }
 .watch[data-status="end"] .status { font-size: 5cqw; top: 17% }
 .watch .clock { right: 8%; top: 4%; font-weight: 600; font-size: 7.6cqw }
-.watch .pages { width: 2.5cqw; height: 2.5cqw; right: 0; top: 30%; border-radius: 100%; background: white; box-shadow: 0 4cqw #666, 0 8cqw #666 }
+.watch .pages { width: 2.5cqw; height: 2.5cqw; right: 0; top: 29%; border-radius: 100%; background: white; box-shadow: 0 4cqw #666, 0 8cqw #666 }
 .watch .status { top: 15%; font-size: 6.1cqw }
 .watch:not([data-status="set"]) .status { top: 14%; font-size: 5.7cqw }
 .watch .games { top: 23%; font-size: 6cqw }
@@ -193,16 +203,34 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 .watch .half:first-of-type .previous { left: 2% }
 .watch .half:last-of-type .previous { right: 2% }
 .watch .half + .half::before { height: 69%; width: .7cqw }
-.watch .points { font-size: 34cqw; margin-top: 26% }
-.watch .points.long { font-size: 22cqw }
-.watch .points.ad { font-size: 30cqw }
-.watch .lineup { font-size: 6.3cqw; top: 80%; left: 12%; line-height: 1.23 }
-.watch .serve { width: 1.4em }
+.watch .tally { top: 55.4%; --arm: 9.5cqw; --outside: 4.6cqw; --drop: 5.9cqw }
+.watch .points { font-size: 30cqw }
+.watch .points.long { font-size: 19cqw }
+.watch .points.ad { font-size: 25cqw }
+.watch .lineup { font-size: 7cqw; top: 77%; line-height: 1.23 }
+.watch .upper .bracket { top: calc(-1 * var(--drop)); bottom: auto; scale: 1 -1 }
 .watch { border-radius: 21% / 17%; overflow: hidden }
 .watch[data-status="end"] .clock { color: white; mix-blend-mode: difference }
 @media (hover: hover) {
   button.half:hover { background: color-mix(in srgb, var(--team) 8%, transparent) }
 }
+
+/* Only the straight-sets win ends the match in this preview. */
+.finish-ball { position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; width: 6cqw; margin: -3cqw; --start-y: calc(36cqw + var(--slot) * 5.4cqw); --land: 5.6cqw }
+.watch .finish-ball { width: 12cqw; margin: -6cqw; --start-y: calc(98cqw + var(--slot) * 8.6cqw); --land: 50cqw }
+.finish-ball .face { opacity: 0 }
+@keyframes rebound {
+  0% { translate: var(--start-x) var(--start-y); opacity: 1; scale: .6 }
+  12% { translate: calc((var(--start-x) + 94cqw) / 2) calc(var(--start-y) * .47); rotate: -150deg }
+  25% { translate: 94cqw calc(var(--start-y) * .7); scale: .75 1.15; rotate: -330deg }
+  40% { translate: 55cqw var(--land); scale: 1; rotate: -570deg }
+  53% { translate: 28cqw var(--land); scale: 1.15 .8; rotate: -720deg }
+  66% { translate: 26cqw calc(var(--land) - 2.6cqw); scale: 1 }
+  78%, 90% { translate: 25cqw var(--land); opacity: 1; rotate: -728deg }
+  100% { translate: 25cqw var(--land); opacity: 0; scale: .7; rotate: -728deg }
+}
+@keyframes smile { 0%, 52% { opacity: 0 } 61%, 100% { opacity: 1 } }
+@keyframes wink { 0%, 67%, 87%, 100% { scale: 1 } 72%, 82% { scale: 1.5 .24 } }
 
 /* Motion is decorative. Scoring is immediate. */
 @keyframes enter { from { opacity: 0; transform: translateY(22px) } }
@@ -211,6 +239,10 @@ dialog h2 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-bottom: 12px }
 @keyframes signal { from { opacity: .75; transform: scale(.4) } to { opacity: 0; transform: scale(2) } }
 @keyframes swipe { from { left: 20%; opacity: .9 } to { left: 80%; opacity: 0 } }
 @media (prefers-reduced-motion: no-preference) {
+  .celebrate .finish-ball { animation: rebound 1s linear }
+  .watch.celebrate .finish-ball { animation-duration: .5s }
+  .phone.celebrate .face { animation: smile 1s linear }
+  .phone.celebrate .eye { transform-box: fill-box; transform-origin: center; animation: wink 1s linear }
   html { scroll-behavior: smooth }
   :where(.pitch) > *, .hint, details[open] p, .capture img, dialog[open] { animation: enter .6s cubic-bezier(.22,.8,.3,1) backwards }
   h1 { animation-delay: .09s }
