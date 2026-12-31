@@ -69,6 +69,12 @@ for (const lang of languages) {
     }[lang];
     for (const label of [choose, here, placement]) assert.ok(home.includes(label), label);
     for (const label of [choose, here, placement, both, swap]) assert.ok(support.includes(label), label);
+    // Both possible game scores at the first service change, whichever pair won.
+    for (const text of [home, support]) {
+      assert.match(text, /1[–:]0 (?:or|oder|o|ou) 0[–:]1/);
+      const setup = text.split('</p>').filter(p => p.includes(here) || p.includes(both));
+      for (const paragraph of setup) assert.doesNotMatch(paragraph, /first point|point one|ersten Punkt|primer punto|primeiro ponto/i);
+    }
     const toggle = home.match(/<button [^>]*data-opponents[^>]*>/)[0];
     assert.ok(toggle.includes('aria-label="' + placement + ' · Ines &amp; Jo"'));
     assert.match(toggle, /aria-pressed="false"/);
